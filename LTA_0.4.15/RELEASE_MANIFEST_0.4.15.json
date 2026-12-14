@@ -1,0 +1,43 @@
+{
+  "game": "LTA — Legends Through Adventures",
+  "engine": "AUREX Engine",
+  "release": "0.4.15",
+  "release_name": "Persistent Wallet & Session Continuity",
+  "parent_release": "0.4.14",
+  "parent_archive_sha256": "bbb789b4ab3ebc10cb33dc7d53926a45da94628b5b5cc6c6e1e3b1afdb03e7cb",
+  "baseline_comparison": {
+    "parent_files": 213,
+    "unchanged": 202,
+    "modified": 11,
+    "added": 9,
+    "deleted": 0
+  },
+  "archive": {
+    "filename": "LTA_Unity_Migration_0.4.15_Persistent_Wallet_Session_Continuity.zip",
+    "sha256": "accb0936ac39c80e0bae9c6d01d093b31e0a806095a7702afccb85ca06c82d2a",
+    "bytes": 73486945,
+    "entries": 222
+  },
+  "wallet": {
+    "file": "lta_wallet_v1.json",
+    "schema": 1,
+    "main_save_schema_unchanged": 8
+  },
+  "verification": {
+    "python_tests_passed": 185,
+    "python_tests_total": 185,
+    "release_gate_passed": 31,
+    "release_gate_total": 31,
+    "csharp_files_structurally_scanned": 58,
+    "unity_editor_assertions_defined": 173,
+    "unity_editor_assertions_executed": false,
+    "unity_compile_executed": false,
+    "play_mode_executed": false,
+    "android_build_executed": false,
+    "device_tested": false
+  },
+  "repository_sync": {
+    "patch_and_tests_committed": true,
+    "full_source_archive_mirrored": false
+  }
+}

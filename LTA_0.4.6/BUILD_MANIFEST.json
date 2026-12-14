@@ -1,0 +1,29 @@
+{
+  "game": "LTA",
+  "engine": "AUREX Engine",
+  "release": "0.4.6",
+  "parent": "0.4.5",
+  "unity_version": "6000.7.0f1",
+  "primary_platform": "Android",
+  "secondary_platform": "Windows",
+  "save_schema": 5,
+  "scope": [
+    "per-wheel longitudinal load transfer during acceleration and braking",
+    "per-wheel lateral load transfer during cornering",
+    "handling profiles expose wheelbase, track width and centre-of-gravity height",
+    "dynamic normal load integrated into lateral and longitudinal tyre forces and friction circle",
+    "suspension spring/damper forces remain separately simulated",
+    "eight new deterministic Unity Editor assertions and fourteen independent Python reference checks",
+    "story missions and side activities remain parked by production order"
+  ],
+  "verification": {
+    "python_reference_checks_passed": 14,
+    "csharp_structural_files_passed": 62,
+    "editor_assertions_defined": 203,
+    "unity_compile_executed": false,
+    "editor_self_test_executed": false,
+    "play_mode_executed": false,
+    "android_build_executed": false,
+    "device_performance_tested": false
+  }
+}

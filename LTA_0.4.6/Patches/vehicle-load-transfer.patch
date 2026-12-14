@@ -1,6 +1,6 @@
 --- a/LTA_Unity_Project/Assets/AUREX/Vehicles/AurexArcadeVehicle.cs
 +++ b/LTA_Unity_Project/Assets/AUREX/Vehicles/AurexArcadeVehicle.cs
-@@ -517,10 +517,23 @@
+@@ -517,10 +517,25 @@
                      : 1f;
                  wheelGrip[i] *= tyreThermalGrip * AurexVehicleDamageMath.WheelGripMultiplier(GetWheelConditionPercent(i))
                      * AurexVehicleConditionMath.TyrePressureGripScale(tyrePressureKPa[i]);
@@ -10,12 +10,14 @@
 +                float wheelbase = handlingProfile != null ? handlingProfile.wheelbaseMetres : 2.72f;
 +                float trackWidth = handlingProfile != null ? handlingProfile.trackWidthMetres : 1.58f;
 +                float cgHeight = handlingProfile != null ? handlingProfile.centreOfGravityHeightMetres : 0.56f;
++                float frontWeightBias = handlingProfile != null ? handlingProfile.frontStaticWeightBias : 0.55f;
 +                float longitudinalTransfer = AurexVehicleLoadTransferMath.LongitudinalPerWheel(
 +                    MassKg, cgHeight, wheelbase, longitudinalG);
 +                float lateralTransfer = AurexVehicleLoadTransferMath.LateralPerWheel(
 +                    MassKg, cgHeight, trackWidth, lateralG);
++                float staticWheelLoad = AurexVehicleLoadTransferMath.StaticWheelLoad(MassKg, i, frontWeightBias);
 +                float dynamicLoad = AurexVehicleLoadTransferMath.WheelNormalLoad(
-+                    springForce, i, longitudinalTransfer, lateralTransfer);
++                    staticWheelLoad, i, longitudinalTransfer, lateralTransfer);
 +
                  float lateralForce = AurexVehiclePhysicsMath.LateralTyreForceFromSlipAngle(
 -                    slipAngle, springForce, wheelGrip[i], PeakSlipAngleDegrees);
@@ -24,19 +26,26 @@
 -                    AurexVehiclePhysicsMath.LateralTyreForce(lateralSpeed, springForce, wheelGrip[i], LateralStiffness),
 +                    AurexVehiclePhysicsMath.LateralTyreForce(lateralSpeed, dynamicLoad, wheelGrip[i], LateralStiffness),
                      Mathf.Clamp01(1f - Mathf.Abs(longitudinalSpeed) / 3.5f) * 0.35f);
-@@ -556,14 +569,14 @@
+@@ -556,14 +571,14 @@
                      driveShare *= AurexVehiclePhysicsMath.TractionControlScale(drivenSlip, PeakLongitudinalSlipRatio, TractionControlStrength);
                  }
                  float longitudinalForce = AurexVehiclePhysicsMath.LongitudinalTyreForceFromSlipRatio(
 -                    slipRatio, springForce, wheelGrip[i], PeakLongitudinalSlipRatio);
 +                    slipRatio, dynamicLoad, wheelGrip[i], PeakLongitudinalSlipRatio);
-@@
+                 float resistance = (RollingResistance + (surface != null ? surface.RollingResistance * 120f : 0f))
+                     * AurexVehicleConditionMath.TyrePressureRollingResistanceScale(tyrePressureKPa[i]);
+                 longitudinalForce -= longitudinalSpeed * resistance;
+ 
+                 // Longitudinal and lateral tyre forces share one friction budget (friction circle).
                  float combinedScale = AurexVehiclePhysicsMath.CombinedTyreForceScale(
 -                    longitudinalForce, lateralForce, springForce, wheelGrip[i]);
 +                    longitudinalForce, lateralForce, dynamicLoad, wheelGrip[i]);
+                 longitudinalForce *= combinedScale;
+                 lateralForce *= combinedScale;
+                 body.AddForceAtPosition(wheelForward * longitudinalForce + wheelRight * lateralForce, hit.point, ForceMode.Force);
 --- a/LTA_Unity_Project/Assets/AUREX/Physics/AurexVehicleHandlingProfile.cs
 +++ b/LTA_Unity_Project/Assets/AUREX/Physics/AurexVehicleHandlingProfile.cs
-@@ -51,6 +51,11 @@
+@@ -51,6 +51,12 @@
          [Min(0f)] public float damperRate = 3200f;
          [Min(1000f)] public float maximumSuspensionForce = 9000f;
  
@@ -44,12 +53,18 @@
 +        [Min(1.5f)] public float wheelbaseMetres = 2.72f;
 +        [Min(1.0f)] public float trackWidthMetres = 1.58f;
 +        [Range(0.25f, 1.25f)] public float centreOfGravityHeightMetres = 0.56f;
++        [Range(0.30f, 0.70f)] public float frontStaticWeightBias = 0.55f;
 +
          [Header("Tyres and chassis")]
-@@ -85,6 +90,9 @@
+         [Range(5f, 55f)] public float maximumSteeringAngle = 31f;
+         [Range(2f, 18f)] public float peakSlipAngleDegrees = 8f;
+@@ -85,6 +91,10 @@
              peakSlipAngleDegrees = Mathf.Clamp(peakSlipAngleDegrees, 2f, 18f);
              peakLongitudinalSlipRatio = Mathf.Clamp(peakLongitudinalSlipRatio, 0.03f, 0.30f);
              wheelRotationalInertia = Mathf.Max(0.1f, wheelRotationalInertia);
 +            wheelbaseMetres = Mathf.Max(1.5f, wheelbaseMetres);
 +            trackWidthMetres = Mathf.Max(1.0f, trackWidthMetres);
 +            centreOfGravityHeightMetres = Mathf.Clamp(centreOfGravityHeightMetres, 0.25f, 1.25f);
++            frontStaticWeightBias = Mathf.Clamp(frontStaticWeightBias, 0.30f, 0.70f);
+             peakEngineTorqueNm = Mathf.Max(50f, peakEngineTorqueNm);
+             idleRpm = Mathf.Max(500f, idleRpm);

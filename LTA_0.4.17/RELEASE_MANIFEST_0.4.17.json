@@ -15,6 +15,11 @@
     "sha256": "45ef1fc1e3ea04cd9e46e6fac52894d4656fcb0478109983b0c1949ef8c41e99",
     "files": 233
   },
+  "pre_modification_snapshot": {
+    "filename": "LTA_0.4.16_SNAPSHOT_BEFORE_0.4.17.zip",
+    "sha256": "45ef1fc1e3ea04cd9e46e6fac52894d4656fcb0478109983b0c1949ef8c41e99",
+    "matches_parent": true
+  },
   "save_schema": 9,
   "legacy_save_schemas_readable": [
     1,
@@ -87,9 +92,10 @@
   },
   "archive": {
     "filename": "LTA_Unity_Migration_0.4.17_First_Run_Menu_Android_Settings.zip",
-    "sha256": "1e13ed1a1fc1f87e4e686af6b70947d8555edbdb4f29b6ea185d52a03a455501",
-    "bytes": 73585040,
-    "files": 243
+    "bytes": 73585817,
+    "files": 243,
+    "sha256_sidecar": "LTA_Unity_Migration_0.4.17_First_Run_Menu_Android_Settings.zip.sha256",
+    "sha256_embedded_in_manifest": false
   },
   "repository_sync": {
     "release_metadata_mirrored": true,
@@ -97,6 +103,9 @@
     "first_run_tests_mirrored": true,
     "all_modified_unity_source_files_mirrored": false,
     "full_binary_archive_uploaded_to_github": false,
-    "note": "The GitHub tree contains the release metadata, the new front-end controller, its 59 tests and documentation. The complete Unity source delta remains in the separately delivered verified ZIP."
+    "github_repository": "aurexcompany756-ship-it/AUREX_CITY",
+    "github_branch": "main",
+    "github_release_content_commit": "5a03dbdd2f6bda2fa88da633e5ad71d61234fa19",
+    "note": "GitHub contains release metadata, the new first-run controller, its 59 tests, and documentation. The other 25 changed parent files and the complete binary archive remain in the separately delivered verified ZIP."
   }
 }

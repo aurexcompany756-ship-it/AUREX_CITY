@@ -27,9 +27,16 @@ namespace AUREX.Engine
             return mass * acceleration * height / track * 0.5f;
         }
 
-        public static float WheelNormalLoad(float suspensionLoadN, int wheelIndex, float longitudinalTransferN, float lateralTransferN)
+        public static float StaticWheelLoad(float massKg, int wheelIndex, float frontWeightBias01)
         {
-            float load = Mathf.Max(0f, suspensionLoadN);
+            float totalWeight = Mathf.Max(0f, massKg) * 9.81f;
+            float frontBias = Mathf.Clamp(frontWeightBias01, 0.30f, 0.70f);
+            return totalWeight * (wheelIndex < 2 ? frontBias : 1f - frontBias) * 0.5f;
+        }
+
+        public static float WheelNormalLoad(float staticWheelLoadN, int wheelIndex, float longitudinalTransferN, float lateralTransferN)
+        {
+            float load = Mathf.Max(0f, staticWheelLoadN);
             bool frontAxle = wheelIndex < 2;
             bool leftSide = wheelIndex == 0 || wheelIndex == 2;
             // Positive longitudinal G transfers load rearward. Positive lateral G transfers it left.

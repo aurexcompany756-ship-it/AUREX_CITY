@@ -8,6 +8,11 @@ def longitudinal(mass, height, wheelbase, g):
 def lateral(mass, height, track, g):
     return max(0.0, mass) * min(2.0, max(0.1, height)) * min(4.0, max(-4.0, g)) * 9.81 / max(0.8, track) * 0.5
 
+def static_wheel_load(mass, index, front_bias):
+    total_weight = max(0.0, mass) * 9.81
+    bias = min(0.70, max(0.30, front_bias))
+    return total_weight * (bias if index < 2 else 1.0 - bias) * 0.5
+
 def wheel_load(base, index, long_delta, lat_delta):
     front = index < 2
     left = index in (0, 2)
@@ -36,6 +41,9 @@ def main():
     check(lateral(m,h,0,1) > 0, 'track width has a positive lower bound')
     check(wheel_load(-1,3,0,0) == 0, 'negative suspension load is rejected')
     check(math.isfinite(lt) and math.isfinite(lat), 'normal inputs remain finite')
+    check(static_wheel_load(1400,0,0.55) > static_wheel_load(1400,2,0.55), 'front static weight bias is represented')
+    check(abs(static_wheel_load(1400,0,0.5)-static_wheel_load(1400,2,0.5)) < 1e-9, 'neutral static weight bias is symmetric')
+    check(static_wheel_load(-20,0,0.55) == 0, 'negative mass cannot create static wheel load')
     print(f'{checks}/{checks} load-transfer reference checks passed')
 
 if __name__ == '__main__':

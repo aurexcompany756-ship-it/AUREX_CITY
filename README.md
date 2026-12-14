@@ -3,43 +3,32 @@
 Android-first open-world game project. Windows PC is the secondary target.
 
 ## Product and technology direction
-
 - **Game:** LTA — Legends Through Adventures
-- **Engine layer:** AUREX Engine
-- **Runtime foundation:** Unity 6.x (Unity compilation and build still require local verification)
+- **Engine:** AUREX Engine
 - **Primary platform:** Android
 - **Secondary platform:** Windows PC
-- **Legacy source:** WebGL2 project; preserve its original source and migrate useful assets, specifications, algorithms, and tests selectively.
+- **Runtime:** Unity 6.x; actual Editor compilation remains a required acceptance gate.
 
-## Current release record
+## Latest release record: 0.4.17
+**First Run Menu & Android Adaptive Settings**
 
-The latest release record in this repository is **LTA 0.4.16 — Playable Core Integration**.
+- [Release notes](LTA_0.4.17/README_AR.md)
+- [Changelog](LTA_0.4.17/CHANGELOG_0.4.17_AR.md)
+- [Release manifest](LTA_0.4.17/RELEASE_MANIFEST_0.4.17.json)
+- [Validation report](LTA_0.4.17/RELEASE_VALIDATION_AR.md)
+- [First-run controller source](LTA_0.4.17/Source/AurexFirstRunController.cs)
+- [59 first-run contract tests](LTA_0.4.17/Tests/test_first_run_menu_0417.py)
+- [Front-end technical note](LTA_0.4.17/Docs/40_FIRST_RUN_FRONT_END_AND_ANDROID_SETTINGS_0.4.17_AR.md)
+- [GitHub sync limitations](LTA_0.4.17/REPOSITORY_SYNC_STATUS_AR.md)
 
-- Release notes: [LTA_0.4.16/README_AR.md](LTA_0.4.16/README_AR.md)
-- Changelog: [LTA_0.4.16/CHANGELOG_0.4.16_AR.md](LTA_0.4.16/CHANGELOG_0.4.16_AR.md)
-- Manifest: [LTA_0.4.16/RELEASE_MANIFEST_0.4.16.json](LTA_0.4.16/RELEASE_MANIFEST_0.4.16.json)
-- Validation: [LTA_0.4.16/RELEASE_VALIDATION_AR.md](LTA_0.4.16/RELEASE_VALIDATION_AR.md)
-- Source patch and application instructions: [LTA_0.4.16/Patches](LTA_0.4.16/Patches)
-- Main session controller source: [AurexPlaySessionController.cs](LTA_0.4.16/Source/AurexPlaySessionController.cs)
-- Playable-session tests: [test_playable_session_0416.py](LTA_0.4.16/Tests/test_playable_session_0416.py)
+## Important repository completeness note
+This repository includes release metadata, the new first-run controller source, its test suite, and documentation for 0.4.17. It does **not yet** include every modified Unity source file from the full release or the full binary release ZIP. Use the separate verified 0.4.17 ZIP as the complete source distribution; do not treat this GitHub tree alone as a complete Unity checkout.
 
-## Repository completeness limitation
+## Verification limits
+The 301 Python tests and static C# checks are reference/source checks. Unity Editor assertions have not been executed; Unity compilation, Play Mode, Android APK build, and real-device testing remain outstanding. Android frame-rate values in the settings are requested caps, not measured FPS.
 
-This repository contains release metadata and cumulative source patches for recent releases, including the full source delta for 0.4.16. **It does not yet contain a complete checkout of every Unity project file or the full binary release ZIP.** Apply the 0.4.15-to-0.4.16 patch on top of the corresponding 0.4.15 source archive, or use the separate verified full-release ZIP. Do not treat the patch-only Git tree as a self-contained Unity project.
-
-## Preparation documents
-
-- docs/PROJECT_CHARTER.md — scope, priorities, and non-goals
-- docs/UNITY_ARCHITECTURE.md — proposed project structure and system boundaries
-- docs/MIGRATION_PLAN.md — safe WebGL2-to-Unity migration procedure
-- docs/ANDROID_PERFORMANCE.md — Android-first performance strategy
-- docs/QUALITY_GATES.md — test and release acceptance criteria
-
-## Safety rules
-
-1. Never overwrite or delete the original WebGL2 source.
-2. Keep a verified backup before migration.
-3. Migrate assets directly only when formats and licenses permit.
-4. Reimplement browser-specific JavaScript/WebGL runtime systems in Unity C# where needed.
-5. Mark a feature complete only after a reproducible test.
-6. Do not claim an APK, Windows build, or playable feature exists until it has actually been built and tested.
+## Project safeguards
+1. Preserve the original WebGL2 source.
+2. Never delete parent release files by default.
+3. Keep verified snapshots and SHA-256 records.
+4. Do not mark an untested feature as a tested build.

@@ -1,0 +1,11 @@
+{
+  "parent_release": "0.4.16",
+  "release": "0.4.17",
+  "parent_archive_sha256": "45ef1fc1e3ea04cd9e46e6fac52894d4656fcb0478109983b0c1949ef8c41e99",
+  "parent_file_count": 233,
+  "unchanged_parent_files": 208,
+  "modified_parent_files_count": 25,
+  "new_files_count": 10,
+  "deleted_parent_files": 0,
+  "note": "Full SHA-256 per-file baseline and path lists are in the complete release archive."
+}

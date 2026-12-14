@@ -1,0 +1,102 @@
+{
+  "game": "LTA — Legends Through Adventures",
+  "engine": "AUREX Engine",
+  "company": "AUREX",
+  "release": "0.4.17",
+  "release_name": "First Run Menu & Android Adaptive Settings",
+  "parent_release": "0.4.16",
+  "unity_editor": "6000.7.0f1",
+  "platform_priority": [
+    "Android",
+    "Windows"
+  ],
+  "source_parent": {
+    "archive": "LTA_Unity_Migration_0.4.16_Playable_Core_Integration.zip",
+    "sha256": "45ef1fc1e3ea04cd9e46e6fac52894d4656fcb0478109983b0c1949ef8c41e99",
+    "files": 233
+  },
+  "save_schema": 9,
+  "legacy_save_schemas_readable": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "continuity": {
+    "parent_files": 233,
+    "unchanged": 208,
+    "modified": 25,
+    "added": 10,
+    "deleted": 0
+  },
+  "features": {
+    "front_end_controller": "AurexFirstRunController wired into AurexRuntimeEntry",
+    "menu": [
+      "Continue Last Journey",
+      "Start Exploring from Harbour",
+      "Settings / Graphics & Camera",
+      "Controls & Field Guide"
+    ],
+    "player_and_touch_input_locked_until_enter": true,
+    "simulation_and_audio_paused_until_enter": true,
+    "graphics_tiers": [
+      "Entry",
+      "Balanced",
+      "Performance",
+      "Flagship"
+    ],
+    "android_requested_fps_caps": {
+      "Entry": 30,
+      "Balanced": 45,
+      "Performance": 60,
+      "Flagship": 60
+    },
+    "fps_caps_are_measured_performance": false,
+    "streaming_budget_updates_immediately": true,
+    "district_life_density_updates_next_launch": true,
+    "camera_view_and_sensitivity_persisted": true,
+    "master_volume_persisted": true,
+    "controls_guide_scrollable": true,
+    "in_world_and_lan_overlays_hidden_until_enter": true
+  },
+  "verification": {
+    "python_tests_passed": 301,
+    "python_tests_total": 301,
+    "python_test_suites": {
+      "recovery": 57,
+      "drive_loop": 45,
+      "world_expansion": 33,
+      "first_playable_0414": 34,
+      "wallet_0415": 16,
+      "playable_session_0416": 57,
+      "first_run_menu_0417": 59
+    },
+    "csharp_files_structurally_scanned": 60,
+    "csharp_structural_errors": 0,
+    "unity_editor_assertions_defined": 193,
+    "unity_editor_assertions_executed": false,
+    "unity_compile_executed": false,
+    "play_mode_executed": false,
+    "android_build_executed": false,
+    "device_tested": false
+  },
+  "archive": {
+    "filename": "LTA_Unity_Migration_0.4.17_First_Run_Menu_Android_Settings.zip",
+    "sha256": "1e13ed1a1fc1f87e4e686af6b70947d8555edbdb4f29b6ea185d52a03a455501",
+    "bytes": 73585040,
+    "files": 243
+  },
+  "repository_sync": {
+    "release_metadata_mirrored": true,
+    "first_run_controller_source_mirrored": true,
+    "first_run_tests_mirrored": true,
+    "all_modified_unity_source_files_mirrored": false,
+    "full_binary_archive_uploaded_to_github": false,
+    "note": "The GitHub tree contains the release metadata, the new front-end controller, its 59 tests and documentation. The complete Unity source delta remains in the separately delivered verified ZIP."
+  }
+}

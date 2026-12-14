@@ -1,0 +1,55 @@
+--- a/LTA_Unity_Project/Assets/AUREX/Vehicles/AurexArcadeVehicle.cs
++++ b/LTA_Unity_Project/Assets/AUREX/Vehicles/AurexArcadeVehicle.cs
+@@ -517,10 +517,23 @@
+                     : 1f;
+                 wheelGrip[i] *= tyreThermalGrip * AurexVehicleDamageMath.WheelGripMultiplier(GetWheelConditionPercent(i))
+                     * AurexVehicleConditionMath.TyrePressureGripScale(tyrePressureKPa[i]);
++                // Dynamic axle/side load transfer: acceleration moves the available normal load
++                // between tyres before the friction budget is evaluated. Suspension forces remain
++                // physical spring/damper forces; this estimates the sprung-mass load distribution.
++                float wheelbase = handlingProfile != null ? handlingProfile.wheelbaseMetres : 2.72f;
++                float trackWidth = handlingProfile != null ? handlingProfile.trackWidthMetres : 1.58f;
++                float cgHeight = handlingProfile != null ? handlingProfile.centreOfGravityHeightMetres : 0.56f;
++                float longitudinalTransfer = AurexVehicleLoadTransferMath.LongitudinalPerWheel(
++                    MassKg, cgHeight, wheelbase, longitudinalG);
++                float lateralTransfer = AurexVehicleLoadTransferMath.LateralPerWheel(
++                    MassKg, cgHeight, trackWidth, lateralG);
++                float dynamicLoad = AurexVehicleLoadTransferMath.WheelNormalLoad(
++                    springForce, i, longitudinalTransfer, lateralTransfer);
++
+                 float lateralForce = AurexVehiclePhysicsMath.LateralTyreForceFromSlipAngle(
+-                    slipAngle, springForce, wheelGrip[i], PeakSlipAngleDegrees);
++                    slipAngle, dynamicLoad, wheelGrip[i], PeakSlipAngleDegrees);
+                 lateralForce = Mathf.Lerp(lateralForce,
+-                    AurexVehiclePhysicsMath.LateralTyreForce(lateralSpeed, springForce, wheelGrip[i], LateralStiffness),
++                    AurexVehiclePhysicsMath.LateralTyreForce(lateralSpeed, dynamicLoad, wheelGrip[i], LateralStiffness),
+                     Mathf.Clamp01(1f - Mathf.Abs(longitudinalSpeed) / 3.5f) * 0.35f);
+@@ -556,14 +569,14 @@
+                     driveShare *= AurexVehiclePhysicsMath.TractionControlScale(drivenSlip, PeakLongitudinalSlipRatio, TractionControlStrength);
+                 }
+                 float longitudinalForce = AurexVehiclePhysicsMath.LongitudinalTyreForceFromSlipRatio(
+-                    slipRatio, springForce, wheelGrip[i], PeakLongitudinalSlipRatio);
++                    slipRatio, dynamicLoad, wheelGrip[i], PeakLongitudinalSlipRatio);
+@@
+                 float combinedScale = AurexVehiclePhysicsMath.CombinedTyreForceScale(
+-                    longitudinalForce, lateralForce, springForce, wheelGrip[i]);
++                    longitudinalForce, lateralForce, dynamicLoad, wheelGrip[i]);
+--- a/LTA_Unity_Project/Assets/AUREX/Physics/AurexVehicleHandlingProfile.cs
++++ b/LTA_Unity_Project/Assets/AUREX/Physics/AurexVehicleHandlingProfile.cs
+@@ -51,6 +51,11 @@
+         [Min(0f)] public float damperRate = 3200f;
+         [Min(1000f)] public float maximumSuspensionForce = 9000f;
+ 
++        [Header("Chassis geometry and load transfer")]
++        [Min(1.5f)] public float wheelbaseMetres = 2.72f;
++        [Min(1.0f)] public float trackWidthMetres = 1.58f;
++        [Range(0.25f, 1.25f)] public float centreOfGravityHeightMetres = 0.56f;
++
+         [Header("Tyres and chassis")]
+@@ -85,6 +90,9 @@
+             peakSlipAngleDegrees = Mathf.Clamp(peakSlipAngleDegrees, 2f, 18f);
+             peakLongitudinalSlipRatio = Mathf.Clamp(peakLongitudinalSlipRatio, 0.03f, 0.30f);
+             wheelRotationalInertia = Mathf.Max(0.1f, wheelRotationalInertia);
++            wheelbaseMetres = Mathf.Max(1.5f, wheelbaseMetres);
++            trackWidthMetres = Mathf.Max(1.0f, trackWidthMetres);
++            centreOfGravityHeightMetres = Mathf.Clamp(centreOfGravityHeightMetres, 0.25f, 1.25f);

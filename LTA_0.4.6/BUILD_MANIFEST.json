@@ -10,16 +10,16 @@
   "scope": [
     "per-wheel longitudinal load transfer during acceleration and braking",
     "per-wheel lateral load transfer during cornering",
-    "handling profiles expose wheelbase, track width and centre-of-gravity height",
+    "handling profiles expose wheelbase, track width, centre-of-gravity height and front static weight bias",
     "dynamic normal load integrated into lateral and longitudinal tyre forces and friction circle",
     "suspension spring/damper forces remain separately simulated",
-    "eight new deterministic Unity Editor assertions and fourteen independent Python reference checks",
+    "ten new deterministic Unity Editor assertions and seventeen independent Python reference checks",
     "story missions and side activities remain parked by production order"
   ],
   "verification": {
-    "python_reference_checks_passed": 14,
+    "python_reference_checks_passed": 17,
     "csharp_structural_files_passed": 62,
-    "editor_assertions_defined": 203,
+    "editor_assertions_defined": 205,
     "unity_compile_executed": false,
     "editor_self_test_executed": false,
     "play_mode_executed": false,

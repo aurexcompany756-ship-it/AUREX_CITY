@@ -1,0 +1,104 @@
+--- a/LTA_Unity_Project/Assets/AUREX/Core/Runtime/AurexSessionService.cs
++++ b/LTA_Unity_Project/Assets/AUREX/Core/Runtime/AurexSessionService.cs
+@@ -1,18 +1,41 @@
++using System;
+ using UnityEngine;
+ 
+ namespace AUREX.Engine
+ {
++    [Serializable]
++    internal sealed class AurexWalletSaveData
++    {
++        public int schemaVersion = 1;
++        public int credits;
++    }
++
++    /// <summary>Session wallet with immediate durable writes so purchases and rewards survive app restarts.</summary>
+     public sealed class AurexSessionService : MonoBehaviour
+     {
++        private const string WalletSaveFile = "lta_wallet_v1.json";
++        private const int MaximumCredits = 999999999;
++
+         public int Credits { get; private set; }
+         public string CurrentMessage { get; private set; }
+         public float MessageSeconds { get; private set; }
+         public int CompletedActivities { get; private set; }
+ 
++        public void Initialize()
++        {
++            AurexWalletSaveData data;
++            string error;
++            if (AurexSaveStore.TryLoad(WalletSaveFile, out data, out error, IsValidWalletSave) && data != null)
++                Credits = Mathf.Clamp(data.credits, 0, MaximumCredits);
++            else if (!string.IsNullOrEmpty(error) && !error.Contains("File not found"))
++                Debug.LogWarning("[AUREX Wallet] Saved wallet could not be loaded: " + error);
++        }
++
+         public void AddCredits(int amount, string message)
+         {
+             if (amount <= 0) return;
+-            Credits = Mathf.Clamp(Credits + amount, 0, 999999999);
++            Credits = (int)Math.Min(MaximumCredits, (long)Credits + amount);
++            PersistWallet();
+             CompletedActivities++;
+             ShowMessage(message + "  +" + amount + " credits", 4f);
+         }
+@@ -21,11 +44,34 @@
+         {
+             if (amount < 0 || Credits < amount) return false;
+             Credits -= amount;
++            PersistWallet();
+             ShowMessage(string.IsNullOrEmpty(reason) ? "Transaction completed." : reason, 2.2f);
+             return true;
+         }
+ 
+-        public void SetCredits(int value) => Credits = Mathf.Clamp(value, 0, 999999999);
++        public void SetCredits(int value)
++        {
++            Credits = Mathf.Clamp(value, 0, MaximumCredits);
++            PersistWallet();
++        }
++
++        public static bool IsValidWalletBalance(int value)
++        {
++            return value >= 0 && value <= MaximumCredits;
++        }
++
++        private static bool IsValidWalletSave(AurexWalletSaveData data)
++        {
++            return data != null && data.schemaVersion == 1 && IsValidWalletBalance(data.credits);
++        }
++
++        private void PersistWallet()
++        {
++            string error;
++            AurexWalletSaveData data = new AurexWalletSaveData { schemaVersion = 1, credits = Credits };
++            if (!AurexSaveStore.TrySave(WalletSaveFile, data, out error, IsValidWalletSave))
++                Debug.LogWarning("[AUREX Wallet] Wallet save failed: " + error);
++        }
+ 
+         public void ShowMessage(string message, float seconds = 2.5f)
+         {
+--- a/LTA_Unity_Project/Assets/AUREX/Core/Runtime/AurexRuntimeEntry.cs
++++ b/LTA_Unity_Project/Assets/AUREX/Core/Runtime/AurexRuntimeEntry.cs
+@@ -25,6 +25,7 @@
+             var clock = gameObject.AddComponent<AurexSimulationClock>();
+             var touch = gameObject.AddComponent<AurexTouchHud>();
+             var session = gameObject.AddComponent<AurexSessionService>();
++            session.Initialize();
+             var weather = gameObject.AddComponent<AurexWeatherSystem>();
+             weather.Initialize();
+             var inventory = gameObject.AddComponent<AurexInventoryService>();
+--- a/LTA_Unity_Project/Assets/AUREX/Editor/AurexCoreSystemsSelfTest.cs
++++ b/LTA_Unity_Project/Assets/AUREX/Editor/AurexCoreSystemsSelfTest.cs
+@@ -42,6 +42,10 @@
+             Check(!AurexWorldExpansionBuilder.IsInsideExpandedBounds(new Vector3(270f, 0f, 0f)), "expanded world bounds reject positions beyond the safety edge"); passed++;
+             Check(AurexWorldExpansionBuilder.IsInsideExpandedBounds(new Vector3(-250f, 0f, 250f)), "expanded world accepts north-west exploration corner"); passed++;
+             Check(!AurexWorldExpansionBuilder.IsInsideExpandedBounds(new Vector3(0f, 0f, -270f)), "expanded world rejects positions beyond south safety edge"); passed++;
++            Check(AurexSessionService.IsValidWalletBalance(0), "wallet accepts zero balance"); passed++;
++            Check(AurexSessionService.IsValidWalletBalance(999999999), "wallet accepts maximum supported balance"); passed++;
++            Check(!AurexSessionService.IsValidWalletBalance(-1), "wallet rejects negative balance"); passed++;
++            Check(!AurexSessionService.IsValidWalletBalance(1000000000), "wallet rejects overflow balance"); passed++;
+             Check(AurexInventoryService.IsValidItemId("harbour_token"), "inventory accepts stable item key"); passed++;
+             Check(!AurexInventoryService.IsValidItemId("../save.json"), "inventory rejects path-like item key"); passed++;
+             Check(AurexStoryMissionService.GetSampleReward(0) == 450, "rescue story branch reward"); passed++;

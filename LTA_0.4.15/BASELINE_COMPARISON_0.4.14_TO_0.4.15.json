@@ -1,0 +1,31 @@
+{
+  "parent_release": "0.4.14",
+  "release": "0.4.15",
+  "parent_file_count": 213,
+  "parent_files_unchanged_count": 202,
+  "parent_files_changed": [
+    "FEATURE_LEDGER_AR.md",
+    "FILE_INVENTORY.txt",
+    "LTA_Unity_Project/Assets/AUREX/Core/Runtime/AurexRuntimeEntry.cs",
+    "LTA_Unity_Project/Assets/AUREX/Core/Runtime/AurexSessionService.cs",
+    "LTA_Unity_Project/Assets/AUREX/Editor/AurexCoreSystemsSelfTest.cs",
+    "PROJECT_CONTINUITY_MANIFEST.json",
+    "README_AR.md",
+    "RELEASE_VALIDATION_AR.md",
+    "ROLLBACK_INDEX_AR.md",
+    "SHA256SUMS.txt",
+    "SOURCE_PROVENANCE_AR.md"
+  ],
+  "new_files": [
+    "BASELINE_COMPARISON_0.4.14_TO_0.4.15.json",
+    "BASELINE_FILE_HASHES_0.4.14.json",
+    "CHANGELOG_0.4.15_AR.md",
+    "FILE_INVENTORY_0.4.15.txt",
+    "README_0.4.15_AR.md",
+    "RELEASE_MANIFEST_0.4.15.json",
+    "docs/38_WALLET_PERSISTENCE_0.4.15_AR.md",
+    "tools/test_wallet_persistence_0415.py",
+    "tools/verify_continuity_release_0415.py"
+  ],
+  "deleted_parent_files": 0
+}

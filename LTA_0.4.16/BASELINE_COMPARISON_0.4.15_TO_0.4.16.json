@@ -1,0 +1,26 @@
+{
+  "parent_release": "0.4.15",
+  "release": "0.4.16",
+  "parent_archive_sha256": "accb0936ac39c80e0bae9c6d01d093b31e0a806095a7702afccb85ca06c82d2a",
+  "parent_file_count": 222,
+  "parent_files_unchanged_count": 196,
+  "parent_files_modified_count": 26,
+  "new_file_count": 11,
+  "deleted_parent_files": 0,
+  "source_changes": [
+    "AurexTownServices.cs", "AurexVehicleWorkshopService.cs", "AurexWorldEventDirector.cs",
+    "AurexPlayerMotor.cs", "AurexRuntimeEntry.cs", "AurexCoreSystemsSelfTest.cs",
+    "AurexTouchHud.cs", "AurexInteriorService.cs", "AurexSaveService.cs",
+    "AurexExplorationHud.cs", "AurexFuelPump.cs", "AurexWorldBuilder.cs",
+    "AurexWorldDiscoveryPoint.cs"
+  ],
+  "new_files": [
+    "AurexPlaySessionController.cs", "Patches/0.4.15-to-0.4.16-playable-core.patch",
+    "README_0.4.16_AR.md", "CHANGELOG_0.4.16_AR.md",
+    "RELEASE_MANIFEST_0.4.16.json", "docs/39_PLAYABLE_SESSION_AND_PROFILE_V9_0.4.16_AR.md",
+    "tools/test_playable_session_0416.py", "tools/verify_continuity_release_0416.py",
+    "BASELINE_FILE_HASHES_0.4.15.json", "BASELINE_COMPARISON_0.4.15_TO_0.4.16.json",
+    "FILE_INVENTORY_0.4.16.txt"
+  ],
+  "note": "See the full package baseline JSON for SHA-256 per-file records."
+}

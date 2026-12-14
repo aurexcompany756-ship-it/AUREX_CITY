@@ -1,0 +1,67 @@
+{
+  "game": "LTA — Legends Through Adventures",
+  "engine": "AUREX Engine",
+  "release": "0.4.16",
+  "release_name": "Playable Core Integration",
+  "parent_release": "0.4.15",
+  "parent_archive_name": "LTA_Unity_Migration_0.4.15_Persistent_Wallet_Session_Continuity.zip",
+  "parent_archive_sha256": "accb0936ac39c80e0bae9c6d01d093b31e0a806095a7702afccb85ca06c82d2a",
+  "parent_archive_entries": 222,
+  "pre_modification_snapshot": "LTA_0.4.15_SNAPSHOT_BEFORE_0.4.16.zip",
+  "pre_modification_snapshot_sha256": "accb0936ac39c80e0bae9c6d01d093b31e0a806095a7702afccb85ca06c82d2a",
+  "save_schema": 9,
+  "legacy_save_schemas_readable": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "verification": {
+    "python_tests_passed": 242,
+    "python_tests_total": 242,
+    "python_test_suites": {
+      "recovery": 57,
+      "drive_loop": 45,
+      "world_expansion": 33,
+      "first_playable_0414": 34,
+      "wallet_0415": 16,
+      "playable_session_0416": 57
+    },
+    "csharp_files_structurally_scanned": 59,
+    "csharp_structural_errors": 0,
+    "unity_editor_assertions_defined": 182,
+    "unity_editor_assertions_executed": false,
+    "unity_compile_executed": false,
+    "play_mode_executed": false,
+    "android_build_executed": false,
+    "device_tested": false
+  },
+  "continuity": {
+    "parent_files": 222,
+    "unchanged": 196,
+    "modified": 26,
+    "added": 11,
+    "deleted": 0,
+    "zero_parent_deletions": true
+  },
+  "archive": {
+    "filename": "LTA_Unity_Migration_0.4.16_Playable_Core_Integration.zip",
+    "sha256_sidecar": "LTA_Unity_Migration_0.4.16_Playable_Core_Integration.zip.sha256",
+    "sha256_embedded_in_manifest": false
+  },
+  "repository_sync": {
+    "release_metadata_and_source_patch_mirrored": true,
+    "source_patch_gzip_sha256": "1c1578160c2ca69d231e99f89a3a0a2b2210b644c66e17291851f3c3f703e8fa",
+    "full_binary_archive_uploaded_to_github": false,
+    "note": "Source patch, key source, test files and release metadata are mirrored in GitHub. The complete binary release ZIP is delivered as a separate verified artifact and is not represented as a GitHub upload."
+  },
+  "controls": {
+    "pause_button": "on-screen",
+    "keyboard_pause": "Escape",
+    "phone_shortcut": "P"
+  }
+}

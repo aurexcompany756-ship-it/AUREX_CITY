@@ -7,6 +7,10 @@
   "parent_archive_sha256": "16c0b048c0626ba2a7ee60907b3dede346365be7956aff961cc07988b477fd2e",
   "unity_target": "6000.7.0f1",
   "platform_priority": ["Android", "Windows"],
+  "github_branch": "unity-lta-batch14-first-session",
+  "github_source_patch": "Releases/Unity/Batch_14/BATCH_14_SOURCE_DELTA.patch.gz",
+  "github_source_patch_sha256": "5c67599554c36c6d23ff321ecdc9bf4de54b2beea6189ab4f6a3753d5f774407",
+  "github_commit_before_restore_record": "d0b27e165c208e5fd3c3662d2a79f329d8a3e016",
   "preservation_policy": {
     "preserve_parent_batch": true,
     "preserve_historical_archives": true,
@@ -22,6 +26,7 @@
     "python_source_contract_tests": "227/227 PASS",
     "csharp_lexical_scan": "73 files; 0 delimiter/preprocessor issues",
     "json_asmdef_parse": "6/6 PASS",
+    "clean_patch_apply_to_batch13": "PASS; byte-for-byte project tree match",
     "unity_compile": "NOT RUN",
     "play_mode": "NOT RUN",
     "android_apk": "NOT BUILT",
@@ -35,6 +40,5 @@
   },
   "save_schema": "5 (unchanged)",
   "project_zip_sha256_local_handoff": "023792bb46edc0958dac56725aa5b079a547b2e4e0566617752dbc920ae69db8",
-  "full_handoff_zip_sha256_local_handoff": "c46be7811aece08f4c5e52b67e51df16f7baf4bb40f209b9d6f0e3bee1741b73",
-  "source_delta_patch_sha256_local": "5c67599554c36c6d23ff321ecdc9bf4de54b2beea6189ab4f6a3753d5f774407"
+  "full_handoff_zip_sha256_local_handoff": "c46be7811aece08f4c5e52b67e51df16f7baf4bb40f209b9d6f0e3bee1741b73"
 }

@@ -17,8 +17,13 @@ Platforms: Android first, Windows second
 - JSON/asmdef parse: 6/6 PASS.
 - Clean patch application from Batch 13 reproduced the Batch 14 project byte-for-byte.
 
+## GitHub source preservation
+- The compressed source delta is stored in this folder as BATCH_14_SOURCE_DELTA.patch.gz.
+- Its SHA-256 is recorded in BATCH_14_SOURCE_DELTA.patch.gz.sha256 and BATCH_14_RESTORE_POINT.json.
+- The branch is based on Batch 13 branch unity-lta-batch13-first-playable.
+
 ## Not verified
 No Unity Editor compilation, Play Mode, Android APK build, or physical Android testing was performed. These checks are still required before calling this a playable APK.
 
 ## Full handoff
-The project ZIP and full handoff ZIP are delivered in the ChatGPT conversation. This GitHub release branch stores the Batch 14 release notes, restore metadata, and source patch once it is committed.
+The self-contained project ZIP and full handoff ZIP are attached to the ChatGPT delivery. The GitHub branch stores the complete Batch 14 source delta so it can be applied on top of its Batch 13 parent.

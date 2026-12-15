@@ -1,0 +1,27 @@
+{
+  "project": "LTA",
+  "engine": "AUREX Engine",
+  "batch": 13,
+  "unity_target": "6000.7.0f1",
+  "parent_batch": 12,
+  "parent_archive": "LTA_Unity_Project_Development_Batch_12.zip",
+  "parent_sha256": "7537a21e3f93cf5a1d3f62b6f9384af89638aa1ba6502c4d30a94d13f4b999c1",
+  "source_delta_file": "BATCH_13_SOURCE_DELTA.patch.gz",
+  "source_delta_sha256": "1ef683d6fbce116bef7ad4f2a2ec107becb5c38a63287c86730336eec587220b",
+  "batch_13_project_zip_sha256_local_handoff_only": "16c0b048c0626ba2a7ee60907b3dede346365be7956aff961cc07988b477fd2e",
+  "batch_13_handoff_zip_sha256_local_handoff_only": "3021dedc8ec23c0461e3e605c05de91239b439d651577ecbd130ebb6621c5c09",
+  "source_delta": {
+    "unchanged": 154,
+    "modified": 4,
+    "added": 9,
+    "deleted": 0
+  },
+  "python_source_contract_tests": "219/219 PASS",
+  "clean_extraction_and_manifest_hashes": "PASS",
+  "unity_compile": "NOT_RUN",
+  "play_mode": "NOT_RUN",
+  "android_apk": "NOT_BUILT",
+  "physical_device_test": "NOT_RUN",
+  "keep_webgl2_source_line_separate": true,
+  "preserve_parent_archives": true
+}

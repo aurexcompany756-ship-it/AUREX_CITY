@@ -19,6 +19,7 @@
     "focusedTests": {"passed": 29, "failed": 0},
     "httpSmoke": {"passed": 17, "total": 17}
   },
+  "githubMirror": "Release notes, test report, manifest and focused tests; full source ZIP delivered separately",
   "notVerified": [
     "Chromium/WebGL2 visual acceptance",
     "physical Android install and gameplay",

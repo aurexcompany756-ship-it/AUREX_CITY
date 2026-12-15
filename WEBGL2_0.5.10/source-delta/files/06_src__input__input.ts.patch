@@ -1,0 +1,56 @@
+--- a/src/input/input.ts
++++ b/src/input/input.ts
+@@ -20,6 +20,22 @@
+ }
+ 
+ const JOY_RADIUS = 56;
++export const JOY_DEADZONE = 0.12;
++
++export function applyRadialDeadzone(x: number, y: number, deadzone = JOY_DEADZONE): { x: number; y: number } {
++  if (![x, y, deadzone].every(Number.isFinite)) return { x: 0, y: 0 };
++  const zone = clamp(deadzone, 0, 0.95);
++  const rawX = clamp(x, -1, 1);
++  const rawY = clamp(y, -1, 1);
++  const rawMagnitude = Math.hypot(rawX, rawY);
++  if (rawMagnitude <= zone || rawMagnitude <= 1e-8) return { x: 0, y: 0 };
++  // Preserve direction and keep the output vector inside the unit circle,
++  // including diagonal pointer positions beyond the joystick's circular rim.
++  const inputMagnitude = Math.min(1, rawMagnitude);
++  const adjusted = (inputMagnitude - zone) / (1 - zone);
++  const scale = adjusted / rawMagnitude;
++  return { x: rawX * scale, y: rawY * scale };
++}
++
+ export class Input {
+   private readonly held = new Set<string>();
+@@ -128,6 +144,18 @@
+   private readonly clearHeld = (): void => {
+     this.held.clear();
+     this.dragId = null;
++    this.joyId = null;
++    this.joyX = 0;
++    this.joyY = 0;
++    this.jumpEdge = false;
++    this.useEdge = false;
++    this.runToggle = false;
++    this.touchHandbrake = false;
++    this.touchRun = false;
++    this.touchCrouch = false;
++    this.camDx = 0;
++    this.camDy = 0;
++    this.zoomDelta = 0;
+   };
+ 
+   private readonly handlePointerDown = (e: PointerEvent): void => {
+@@ -175,8 +203,9 @@
+         dx = (dx / len) * JOY_RADIUS;
+         dy = (dy / len) * JOY_RADIUS;
+       }
+-      this.joyX = dx / JOY_RADIUS;
+-      this.joyY = dy / JOY_RADIUS;
++      const intent = applyRadialDeadzone(dx / JOY_RADIUS, dy / JOY_RADIUS);
++      this.joyX = intent.x;
++      this.joyY = intent.y;
+       t.joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+     };
+     const resetJoy = () => {

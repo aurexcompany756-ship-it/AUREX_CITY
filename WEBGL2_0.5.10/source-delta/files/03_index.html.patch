@@ -1,0 +1,20 @@
+--- a/index.html
++++ b/index.html
+@@ -197,6 +197,17 @@
+       </div>
+     </section>
+ 
++    <section id="garage-panel" class="garage-panel" hidden role="dialog" aria-modal="true" aria-labelledby="garage-title">
++      <div class="garage-card">
++        <header class="garage-header">
++          <div><p class="quest-kicker">AUREX COAST · MOTOR WORKS</p><h2 id="garage-title">Workshop tuning</h2><p class="garage-intro">Choose what to improve. Prices and current levels are shown before you spend your credits.</p></div>
++          <div class="garage-balance"><span>AVAILABLE</span><strong id="garage-credits">0 CR</strong></div>
++        </header>
++        <div id="garage-offers" class="garage-offers"></div>
++        <footer class="garage-footer"><span>Upgrades are saved to your journey and remain active after loading.</span><button id="garage-close" type="button" class="btn primary">Back to the coast</button></footer>
++      </div>
++    </section>
++
+     <section id="field-guide" class="field-guide" hidden role="dialog" aria-modal="true" aria-labelledby="field-guide-title">
+       <div class="field-guide-card">
+         <div class="guide-heading"><div><p class="quest-kicker">YOUR FIRST STEPS · FIELD GUIDE</p><h2 id="field-guide-title">The coast is yours to discover.</h2></div><span class="guide-emblem">LTA</span></div>

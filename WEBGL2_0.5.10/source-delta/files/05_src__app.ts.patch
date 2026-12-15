@@ -1,0 +1,92 @@
+--- a/src/app.ts
++++ b/src/app.ts
+@@ -38,7 +38,7 @@
+ import { WaterSim, type WaterSample } from "./sim/water.js";
+ import { BiomeEcologySim, WILDLIFE_SPECIES, WildlifeSim, type WildlifeSpecies } from "./sim/wildlife.js";
+ import { WorldActivitySystem } from "./sim/world-activities.js";
+-import { WorldProgressionSystem, WORLD_COLLECTIBLES, WORLD_POIS, districtAt } from "./sim/world-progression.js";
++import { WorldProgressionSystem, WORLD_COLLECTIBLES, WORLD_POIS, districtAt, type UpgradeKey } from "./sim/world-progression.js";
+ import { SecretDiscoverySystem } from "./sim/secret-discovery.js";
+ import { QuestOutcomeSystem } from "./sim/quest-outcomes.js";
+ import { QuestMissionSystem } from "./sim/quest-missions.js";
+@@ -248,6 +248,8 @@
+       onCloseSettings: () => this.closeSettings(),
+       onOpenJournal: () => this.toggleJournal(),
+       onInteract: () => this.interact(),
++      onGaragePurchase: (upgrade) => this.purchaseGarageUpgrade(upgrade),
++      onGarageClose: () => this.ui.hideGarage(),
+     });
+     this.ui.setSettings(this.settings);
+     this.ui.setPerformanceProfile(this.deviceProfile.label, this.deviceProfile.confidence, this.deviceProfile.budget.maxFps);
+@@ -760,7 +762,7 @@
+     // Always drain input so presses made in menus do not fire later as stale edges.
+     const s = this.input.sample();
+     const delta = this.input.takeCameraDelta();
+-    if (this.ui.isQuestSceneOpen || this.ui.isJournalOpen || this.ui.isFieldGuideOpen) return;
++    if (this.ui.isQuestSceneOpen || this.ui.isJournalOpen || this.ui.isFieldGuideOpen || this.ui.isGarageOpen) return;
+     if (this.state !== "playing" && this.state !== "menu") return;
+     if (this.state === "playing") {
+       if (this.sim.mode === "onFoot") {
+@@ -782,7 +784,7 @@
+         ? this.tryActivityInteraction() : false;
+       // If a touch interaction opened a modal during this fixed step, freeze immediately;
+       // do not permit even one extra movement/traffic tick behind the conversation.
+-      if (this.ui.isQuestSceneOpen || this.ui.isJournalOpen || this.ui.isFieldGuideOpen) return;
++      if (this.ui.isQuestSceneOpen || this.ui.isJournalOpen || this.ui.isFieldGuideOpen || this.ui.isGarageOpen) return;
+       const ctl: Controls = {
+         forward: s.forward,
+         strafe: s.strafe,
+@@ -1276,6 +1278,7 @@
+   }
+ 
+   private escape(): void {
++    if (this.ui.isGarageOpen) { this.ui.hideGarage(); return; }
+     if (this.ui.isFieldGuideOpen) { this.ui.hideFieldGuide(); return; }
+     if (this.ui.isJournalOpen) { this.ui.hideJournal(); return; }
+     if (this.state === "playing") this.setState("paused");
+@@ -1653,14 +1656,9 @@
+         return true;
+       }
+ 
+-      const purchase = this.worldProgress.interact({ x: focus.x, z: focus.z }, this.worldActivities.credits);
+-      if (purchase) {
+-        if (purchase.ok && purchase.cost) {
+-          this.worldActivities.credits -= purchase.cost;
+-          this.sim.setVehicleUpgrades(this.worldProgress.upgrades);
+-        }
+-        this.ui.toast(purchase.message, 3600);
+-        if (purchase.ok && !writeSave(this.store, this.makeSnapshot())) this.ui.toast("Upgrade could not be autosaved.", 2800);
++      const offers = this.worldProgress.getUpgradeOffers({ x: focus.x, z: focus.z });
++      if (offers) {
++        this.ui.showGarage(offers, this.worldActivities.credits, (upgrade) => this.purchaseGarageUpgrade(upgrade));
+         return true;
+       }
+     }
+@@ -1674,6 +1672,27 @@
+     return false;
+   }
+ 
++  private purchaseGarageUpgrade(upgrade: UpgradeKey): void {
++    if (this.state !== "playing" || !this.ui.isGarageOpen) return;
++    const focus = this.sim.focus;
++    const result = this.worldProgress.purchaseUpgrade({ x: focus.x, z: focus.z }, upgrade, this.worldActivities.credits);
++    if (!result) {
++      this.ui.toast("Move closer to the workshop before installing an upgrade.", 2800);
++      this.ui.hideGarage();
++      return;
++    }
++    if (result.ok && result.cost) {
++      this.worldActivities.credits -= result.cost;
++      this.sim.setVehicleUpgrades(this.worldProgress.upgrades);
++      if (!writeSave(this.store, this.makeSnapshot())) this.ui.toast("Upgrade installed, but the journey could not be autosaved.", 3200);
++      else this.ui.toast(result.message, 3000);
++    } else {
++      this.ui.toast(result.message, 2800);
++    }
++    const offers = this.worldProgress.getUpgradeOffers({ x: this.sim.focus.x, z: this.sim.focus.z });
++    if (offers) this.ui.showGarage(offers, this.worldActivities.credits, (key) => this.purchaseGarageUpgrade(key));
++  }
++
+   private useFieldSupply(): void {
+     if (this.state !== "playing" || this.sim.mode !== "onFoot") return;
+     const result = this.worldProgress.useFieldSupply({ health: this.sim.player.health, stamina: this.sim.player.stamina });

@@ -1,0 +1,76 @@
+--- a/src/ui/ui.ts
++++ b/src/ui/ui.ts
+@@ -1,4 +1,5 @@
+ import type { QuestJournalEntry } from "../sim/quest-missions.js";
++import type { UpgradeKey, UpgradeOffer } from "../sim/world-progression.js";
+ import { applyPreset, type GraphicsSettings, type PresetChoice } from "../settings.js";
+ 
+ export type ScreenId = "main" | "pause" | "settings" | "none";
+@@ -42,6 +43,8 @@
+   onCloseSettings: () => void;
+   onOpenJournal: () => void;
+   onInteract: () => void;
++  onGaragePurchase: (upgrade: UpgradeKey) => void;
++  onGarageClose: () => void;
+ }
+ 
+ const $ = <T extends HTMLElement = HTMLElement>(id: string): T => {
+@@ -94,6 +97,10 @@
+     fieldGuideClose: $("field-guide-close") as HTMLButtonElement,
+     fieldGuideRoute: $("field-guide-route"),
+     fieldGuideRouteLabel: $("field-guide-route-label"),
++    garage: $("garage-panel"),
++    garageCredits: $("garage-credits"),
++    garageOffers: $("garage-offers"),
++    garageClose: $("garage-close") as HTMLButtonElement,
+   };
+ 
+   constructor(handlers: MenuHandlers) {
+@@ -109,6 +116,7 @@
+     this.el.journalButton.addEventListener("click", handlers.onOpenJournal);
+     this.el.journalClose.addEventListener("click", () => this.hideJournal());
+     this.el.fieldGuideClose.addEventListener("click", () => this.hideFieldGuide());
++    this.el.garageClose.addEventListener("click", handlers.onGarageClose);
+     $("btn-guide").addEventListener("click", () => this.showFieldGuide());
+     $("btn-settings-main").addEventListener("click", handlers.onOpenSettings);
+     $("btn-settings-pause").addEventListener("click", handlers.onOpenSettings);
+@@ -182,6 +190,43 @@
+ 
+   get isFieldGuideOpen(): boolean { return !this.el.fieldGuide.hidden; }
+ 
++  showGarage(offers: readonly UpgradeOffer[], credits: number, onPurchase: (upgrade: UpgradeKey) => void): void {
++    this.el.garageCredits.textContent = `${Math.max(0, Math.floor(credits)).toLocaleString()} CR`;
++    this.el.garageOffers.replaceChildren();
++    for (const offer of offers) {
++      const card = document.createElement("article");
++      card.className = "garage-offer";
++      const top = document.createElement("div");
++      top.className = "garage-offer-top";
++      const title = document.createElement("h3");
++      title.textContent = offer.label;
++      const level = document.createElement("span");
++      level.className = "garage-level";
++      level.textContent = offer.maxed ? "MAX LEVEL" : `LEVEL ${offer.level} → ${offer.nextLevel}`;
++      top.append(title, level);
++      const description = document.createElement("p");
++      description.textContent = offer.description;
++      const button = document.createElement("button");
++      button.type = "button";
++      button.className = "btn";
++      button.disabled = offer.maxed || credits < offer.cost;
++      button.textContent = offer.maxed ? "Fully tuned" : credits < offer.cost ? `Need ${offer.cost.toLocaleString()} CR` : `Install upgrade · ${offer.cost.toLocaleString()} CR`;
++      button.addEventListener("click", () => onPurchase(offer.key));
++      card.append(top, description, button);
++      this.el.garageOffers.append(card);
++    }
++    this.el.garage.hidden = false;
++    const firstEnabled = this.el.garageOffers.querySelector<HTMLButtonElement>("button:not(:disabled)");
++    (firstEnabled ?? this.el.garageClose).focus();
++  }
++
++  hideGarage(): void {
++    this.el.garage.hidden = true;
++    this.el.garageOffers.replaceChildren();
++  }
++
++  get isGarageOpen(): boolean { return !this.el.garage.hidden; }

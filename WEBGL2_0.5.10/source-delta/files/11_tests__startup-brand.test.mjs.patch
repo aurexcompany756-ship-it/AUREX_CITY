@@ -1,0 +1,10 @@
+--- a/tests/startup-brand.test.mjs
++++ b/tests/startup-brand.test.mjs
+@@ -43,6 +43,6 @@
+ 
+ 
+ test('first-session field guide freezes gameplay simulation until the guide is dismissed', () => {
+-  assert.match(appSource, /isQuestSceneOpen \|\| this\.ui\.isJournalOpen \|\| this\.ui\.isFieldGuideOpen\) return/);
++  assert.match(appSource, /isQuestSceneOpen \|\| this\.ui\.isJournalOpen \|\| this\.ui\.isFieldGuideOpen \|\| this\.ui\.isGarageOpen\) return/);
+   assert.match(uiSource, /get isFieldGuideOpen\(\): boolean \{ return !this\.el\.fieldGuide\.hidden; \}/);
+ });

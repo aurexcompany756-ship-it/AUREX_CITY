@@ -1,0 +1,20 @@
+--- a/tests/interaction-ui-contract.test.mjs
++++ b/tests/interaction-ui-contract.test.mjs
+@@ -35,5 +35,16 @@
+ });
+ 
+ test('a modal opened from a touch edge halts the current fixed step before movement advances', () => {
+-  assert.match(app, /if \(this\.ui\.isQuestSceneOpen \|\| this\.ui\.isJournalOpen \|\| this\.ui\.isFieldGuideOpen\) return;[\s\S]*?const ctl: Controls/);
++  assert.match(app, /if \(this\.ui\.isQuestSceneOpen \|\| this\.ui\.isJournalOpen \|\| this\.ui\.isFieldGuideOpen \|\| this\.ui\.isGarageOpen\) return;[\s\S]*?const ctl: Controls/);
++});
++
++
++test('garage tuning is a selectable modal that pauses gameplay until dismissed', () => {
++  assert.match(html, /id="garage-panel"[^>]*role="dialog"[^>]*aria-modal="true"/);
++  assert.match(html, /id="garage-offers"/);
++  assert.match(ui, /showGarage\(offers: readonly UpgradeOffer\[\]/);
++  assert.match(ui, /button\.disabled = offer\.maxed \|\| credits < offer\.cost/);
++  assert.match(app, /this\.ui\.showGarage\(offers, this\.worldActivities\.credits/);
++  assert.match(app, /this\.ui\.isGarageOpen\) return/);
++  assert.match(app, /private purchaseGarageUpgrade\(upgrade: UpgradeKey\)/);
++});

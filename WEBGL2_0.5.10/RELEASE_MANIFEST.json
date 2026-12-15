@@ -1,0 +1,28 @@
+{
+  "game": "Legends Through Adventures (LTA)",
+  "company": "AUREX",
+  "engine": "AUREX Engine",
+  "version": "0.5.10",
+  "runtime": "TypeScript + WebGL 2 + PWA",
+  "primaryPlatform": "Android",
+  "changes": [
+    "Selectable four-track vehicle tuning workshop",
+    "Autosaved upgrade purchases affecting vehicle simulation multipliers",
+    "Radial touch joystick deadzone with diagonal unit-circle clamp",
+    "Clear held input and camera state on window blur",
+    "Service worker cache version bump"
+  ],
+  "verification": {
+    "typecheck": "PASS",
+    "productionBuild": "PASS",
+    "runtimeTests": {"passed": 494, "failed": 0, "files": 71, "batches": 8},
+    "focusedTests": {"passed": 29, "failed": 0},
+    "httpSmoke": {"passed": 17, "total": 17}
+  },
+  "notVerified": [
+    "Chromium/WebGL2 visual acceptance",
+    "physical Android install and gameplay",
+    "sustained FPS, GPU/RAM, thermal and battery profiling",
+    "native Android APK build"
+  ]
+}

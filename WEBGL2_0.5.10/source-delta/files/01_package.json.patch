@@ -1,0 +1,10 @@
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "aurex-engine",
+-  "version": "0.5.9",
++  "version": "0.5.10",
+   "private": true,
+   "type": "module",
+   "description": "AUREX Engine: reusable TypeScript and WebGL 2 runtime powering Legends Through Adventures (LTA)",

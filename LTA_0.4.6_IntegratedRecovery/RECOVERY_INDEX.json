@@ -1,0 +1,32 @@
+{
+  "game": "LTA",
+  "engine": "AUREX Engine",
+  "release": "0.4.6 integrated coastal expansion",
+  "baseline": "0.4.5",
+  "baseline_sha256": "f69365852367424a9353fe90a73a838405d57b17ae69660f4e6de36126b4393f",
+  "full_recovery_bundle": "LTA_Unity_Migration_0.4.6_Coastal_District_Expansion_Recovery_Bundle.zip",
+  "full_recovery_bundle_sha256": "eaef45098536a453566bf36470a0337504afb9b738224f816767f5873f238a3f",
+  "apply_order": [
+    "Extract exact 0.4.5 parent archive and verify its SHA-256.",
+    "Apply Patches/0.4.5-to-0.4.6-integrated.patch.gz at the parent archive root.",
+    "Apply Patches/0.4.6-editor-load-transfer-selftest.patch.",
+    "Run Python reference/static tests, then Unity 6000.7.0f1 compile and Play Mode."
+  ],
+  "included_delta": [
+    "four streamable coastal greybox districts",
+    "dynamic per-wheel load transfer",
+    "durable wallet persistence",
+    "10 Unity Editor load-transfer assertions"
+  ],
+  "unity_target": "6000.7.0f1",
+  "save_schema": 5,
+  "validation": {
+    "combined_reference_and_static_checks": 410,
+    "csharp_structural_files": 63,
+    "unity_editor_assertions_defined": 205,
+    "unity_editor_run": false,
+    "apk_built": false,
+    "android_device_tested": false
+  },
+  "note": "This GitHub branch stores the incremental patch and metadata, not the full 0.4.5 binary parent archive. Keep the separately delivered full recovery bundle."
+}

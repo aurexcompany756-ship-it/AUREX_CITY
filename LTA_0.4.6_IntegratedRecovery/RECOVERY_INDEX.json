@@ -8,8 +8,7 @@
   "full_recovery_bundle_sha256": "PENDING_FINAL_REPACK",
   "apply_order": [
     "Extract exact 0.4.5 parent archive and verify SHA-256.",
-    "Apply Patches/0.4.5-to-0.4.6-integrated.patch.gz at the parent archive root.",
-    "Apply Patches/0.4.6-editor-load-transfer-selftest.patch.",
+    "Apply Patches/0.4.5-to-0.4.6-integrated.patch.gz at the parent archive root. This includes the 10 load-transfer Editor assertions.",
     "Apply Patches/0.4.6-editor-wallet-selftest.patch.",
     "Run Python reference/static tests, then Unity 6000.7.0f1 compile and Play Mode."
   ],

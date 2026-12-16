@@ -1,0 +1,10 @@
+--- a/LTA_Unity_Project/Assets/AUREX/Editor/AurexCoreSystemsSelfTest.cs
++++ b/LTA_Unity_Project/Assets/AUREX/Editor/AurexCoreSystemsSelfTest.cs
+@@ -215,6 +215,10 @@
+             Check(AurexVehicleLoadTransferMath.WheelNormalLoad(3500f, 0, -250f, 0f) > AurexVehicleLoadTransferMath.WheelNormalLoad(3500f, 2, -250f, 0f), "braking increases front axle normal load"); passed++;
+             Check(AurexVehicleLoadTransferMath.WheelNormalLoad(3500f, 0, 0f, 250f) > AurexVehicleLoadTransferMath.WheelNormalLoad(3500f, 1, 0f, 250f), "cornering loads outside tyre side"); passed++;
+             Check(AurexVehicleLoadTransferMath.WheelNormalLoad(10f, 1, 10000f, 10000f) == 0f, "dynamic wheel normal load cannot become negative"); passed++;
++            Check(AurexSessionService.IsValidWalletBalance(0), "wallet accepts zero balance"); passed++;
++            Check(AurexSessionService.IsValidWalletBalance(999999999), "wallet accepts maximum supported balance"); passed++;
++            Check(!AurexSessionService.IsValidWalletBalance(-1), "wallet rejects negative balance"); passed++;
++            Check(!AurexSessionService.IsValidWalletBalance(1000000000), "wallet rejects overflow balance"); passed++;

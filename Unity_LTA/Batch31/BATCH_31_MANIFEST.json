@@ -15,9 +15,9 @@
   ],
   "full_unified_archive": {
     "filename": "LTA_Unity_Unified_Batch_31_Integrated.zip",
-    "bytes": 242606305,
-    "sha256": "7d728fae4ed7e3576f4e8688b292937ed334b1d06276285ebfc015e42f2748b3",
-    "entries": 838,
+    "bytes": 242607531,
+    "sha256": "9574b49b83f04c75f49765603cee2e8d1d260704a1ecc8ae01edba216a746d6c",
+    "entries": 839,
     "zip_crc": "PASS",
     "recovery_copy": "PASS; same size and SHA-256"
   },
@@ -83,7 +83,8 @@
     "bytes": 83347,
     "sha256": "b7b8a1e6e405b9b120248f64334586c11de0f9abfb11707216ecc09f667ad9d0",
     "paths": 16,
-    "clean_batch30_reproduction": "PASS 16/16 files byte-for-byte"
+    "clean_batch30_reproduction": "PASS 16/16 files byte-for-byte",
+    "compressed_copy_inside_zip": "Recovery_References/GitHub_Patch_Parts/Compressed_B64_V2/ (11 parts; reassembled and SHA verified)"
   },
   "github_recovery": {
     "repository": "aurexcompany756-ship-it/LTA",
@@ -107,14 +108,15 @@
       "reconstructed_sha256": "3a2d4269b79e9c8c63118ab31c9cf64ca8d679b2656c683dd53b58cbb854928c",
       "instructions": "Unity_LTA/Batch31/PATCH_GZIP_B64/README_REASSEMBLY.md",
       "per_part_checksums": "Unity_LTA/Batch31/PATCH_GZIP_B64/PARTS_SHA256SUMS.txt",
-      "validation": "PASS; all original GitHub text parts fetched and matched local Git blob IDs"
+      "validation": "PASS; original GitHub parts were fetched and matched their local Git blob IDs"
     },
     "followup_character_correction": {
       "file": "Unity_LTA/Batch31/PATCH_CORRECTIONS/CHARACTER_HAND_EYE_DETAIL_FIX.patch",
-      "bytes": 3915,
-      "sha256": "7e7c777de49712729d134be8a273e5a109c85db65f1ac71c68b00c432f788a23",
+      "bytes": 2843,
+      "sha256": "0befd7f66157f2a9d02aa1edb00200602dba133b0849db341646968559a82c54",
+      "git_blob": "c93d8ce7b99d0a1a4eb5ede4c646221509c78750",
       "instructions": "Unity_LTA/Batch31/PATCH_CORRECTIONS/README.md",
-      "validation": "PASS; apply after V1, final character builder and source-contract test matched byte-for-byte"
+      "validation": "PASS; file content matches local Git blob ID and V1 followed by this patch reproduces final character builder and test byte-for-byte"
     },
     "note": "The full 242.6 MB project ZIP is delivered separately. The GitHub branch stores split source and recovery metadata; it does not contain the full binary ZIP or all world assets."
   },
@@ -124,7 +126,7 @@
     "unified_content_audit": "6/6 passed",
     "original_archive_crc": "5/5 passed",
     "batch31_source_overlay": "16/16 exact path reproduction",
-    "github_recovery_chain": "V1 plus correction patch passed exact reproduction"
+    "github_recovery_chain": "V1 plus hand/eye correction patch reproduces final character builder and contract test"
   },
   "not_run": [
     "Unity Editor compilation",

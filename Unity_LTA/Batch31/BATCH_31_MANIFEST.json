@@ -47,16 +47,25 @@
     "bytes": 79734,
     "changed_paths": 16,
     "clean_batch30_reproduction": "PASS 16/16 byte-for-byte",
-    "split_text_parts_inside_zip": 8,
-    "split_parts_sha256_file": "LTA_Unity_Project/Recovery_References/GitHub_Patch_Parts/SHA256SUMS.txt"
+    "github_split_storage": {
+      "directory": "Unity_LTA/Batch31/PATCH_GZIP_B64/",
+      "files": ["PART_000_A.txt", "PART_000_B.txt", "PART_001.txt", "PART_002.txt", "PART_003.txt", "PART_004.txt", "PART_005.txt", "PART_006.txt", "PART_007.txt"],
+      "encoding": "gzip then Base64, split into nine UTF-8 text files",
+      "decoded_patch_bytes": 79734,
+      "decoded_patch_sha256": "3a2d4269b79e9c8c63118ab31c9cf64ca8d679b2656c683dd53b58cbb854928c",
+      "reassembly_instructions": "Unity_LTA/Batch31/PATCH_GZIP_B64/README_REASSEMBLY.md",
+      "per_part_sha256": "Unity_LTA/Batch31/PATCH_GZIP_B64/PARTS_SHA256SUMS.txt",
+      "part_lengths_verified": "PASS all 9 uploaded files"
+    }
   },
+  "github_branch_scope": "Branch contains this manifest, recovery index, character system docs, both key character source files, and the compressed source overlay split into nine verified text chunks. The full 242 MB ZIP is linked separately as the unified delivery artifact.",
   "tests": {
     "python": "294 passed",
     "batch31_static_audit": "25/25 passed",
     "unified_content_audit": "6/6 passed",
-    "historical_nested_archives_crc": "5/5 passed"
+    "historical_nested_archives_crc": "5/5 passed",
+    "batch31_patch_reproduction": "16/16 exact source paths"
   },
-  "github_branch_scope": "This branch preserves this manifest, recovery index, character system documentation, and the two key character source files. It does not contain the full 242 MB ZIP or all split patch chunks as GitHub objects.",
   "not_run": ["Unity Editor C# compilation", "Play Mode", "Android APK build", "real-device performance test"],
   "webgl2_track_separate": true
 }

@@ -15,6 +15,11 @@
     {"name": "LTA_Unity_Unified_Batch_29_Integrated.zip", "sha256": "e58e79d657e0cf1ea276e6334b16576fd6e436edcd5002f25f048015cab75bb0", "bytes": 167067352},
     {"name": "LTA_Unity_Unified_Batch_30_Integrated.zip", "sha256": "053cd383f8d2c15e05853573f7e439d814b671a88030584b1daed498a5d7520a", "bytes": 168899562}
   ],
+  "full_unified_archive": {
+    "name": "LTA_Unity_Unified_Batch_31_Integrated.zip",
+    "sha256": "a2ad2f74be71cd891281081a7bd79b1629fa4925c463cbcf57e82e72a722fb9b",
+    "bytes": 242397083
+  },
   "restore_chain": ["Batch28", "Batch29", "Batch30", "Batch31"],
   "character": {
     "appearance_profile_schema": 3,
@@ -29,6 +34,13 @@
   },
   "master_district": "harbour_master",
   "batch31_delta_counts": {"modified": 9, "added": 7, "deleted": 0},
+  "source_overlay_patch": {
+    "file": "BATCH_31_SOURCE_OVERLAY.patch",
+    "sha256": "3a2d4269b79e9c8c63118ab31c9cf64ca8d679b2656c683dd53b58cbb854928c",
+    "bytes": 79734,
+    "paths": 16,
+    "reproduction_test": "PASS 16/16 byte-for-byte against a clean Batch30 base"
+  },
   "verification": {
     "pytest": "294 passed on 2026-12-16",
     "batch31_static_audit": "PASS 25/25",
@@ -40,5 +52,5 @@
     "android_device_test": "NOT_RUN"
   },
   "webgl2_track_separate": true,
-  "full_unified_zip_note": "The full binary ZIP is delivered separately; this Git branch is a source and recovery overlay, not a claim that the 242 MB ZIP was uploaded as Git objects."
+  "github_binary_note": "Git branch contains source and recovery metadata plus key character source files. The full binary ZIP is delivered separately; Release Asset/Git LFS upload is not exposed in this session."
 }

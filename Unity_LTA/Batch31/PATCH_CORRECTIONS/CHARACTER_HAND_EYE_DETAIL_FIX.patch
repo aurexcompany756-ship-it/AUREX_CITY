@@ -1,0 +1,29 @@
+diff --git a/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs b/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+index aae049c..d20d278 100644
+--- a/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -142 +142,3 @@ namespace AUREX.Engine
+-            // A three-layer iris gives the simple base eye a readable focal point without texture dependencies.
++            // Layer the sclera over the original low-poly eye, then add iris, pupil and catchlight.
++            Create(PrimitiveType.Sphere, "Rig_EyeSclera_L", head, new Vector3(-0.072f, 0.01f, 0.257f), new Vector3(0.016f, 0.018f, 0.010f), eyeMaterial);
++            Create(PrimitiveType.Sphere, "Rig_EyeSclera_R", head, new Vector3(0.072f, 0.01f, 0.257f), new Vector3(0.016f, 0.018f, 0.010f), eyeMaterial);
+@@ -224,2 +226,9 @@ namespace AUREX.Engine
+-                Transform hand = forearm.Find("Rig_Hand_" + handIndex);
+-                if (hand == null) continue;
++                Transform handMesh = forearm.Find("Rig_Hand_" + handIndex);
++                if (handMesh == null) continue;
++                // The palm primitive is scaled to hand size. Use a neutral-scale sibling root
++                // so finger segment dimensions remain in rig metres rather than inheriting 0.12x.
++                Transform hand = new GameObject("Rig_HandDetailRoot_" + handIndex).transform;
++                hand.SetParent(forearm, false);
++                hand.localPosition = handMesh.localPosition;
++                hand.localRotation = handMesh.localRotation;
++                hand.localScale = Vector3.one;
+diff --git a/Tests/test_batch_31_character_detail_and_recovery.py b/Tests/test_batch_31_character_detail_and_recovery.py
+index da02605..29f8466 100644
+--- a/Tests/test_batch_31_character_detail_and_recovery.py
++++ b/Tests/test_batch_31_character_detail_and_recovery.py
+@@ -12,0 +13 @@ def test_batch31_character_detail_builder_has_layered_face_and_eye_geometry():
++    assert "Rig_EyeSclera_L" in source and "Rig_EyeSclera_R" in source
+@@ -20,0 +22 @@ def test_batch31_character_has_fingers_thumbs_and_weapon_grip_pose():
++    assert "Rig_HandDetailRoot_" in details and "hand.localScale = Vector3.one" in details

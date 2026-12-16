@@ -1,0 +1,50 @@
+diff --git a/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs b/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+index aae049c..d20d278 100644
+--- a/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -139,7 +139,9 @@ namespace AUREX.Engine
+         private void BuildFace()
+         {
+             if (head == null) return;
+-            // A three-layer iris gives the simple base eye a readable focal point without texture dependencies.
++            // Layer the sclera over the original low-poly eye, then add iris, pupil and catchlight.
++            Create(PrimitiveType.Sphere, "Rig_EyeSclera_L", head, new Vector3(-0.072f, 0.01f, 0.257f), new Vector3(0.016f, 0.018f, 0.010f), eyeMaterial);
++            Create(PrimitiveType.Sphere, "Rig_EyeSclera_R", head, new Vector3(0.072f, 0.01f, 0.257f), new Vector3(0.016f, 0.018f, 0.010f), eyeMaterial);
+             leftPupil = Create(PrimitiveType.Sphere, "Rig_Pupil_L", head, new Vector3(-0.072f, 0.01f, 0.266f), new Vector3(0.010f, 0.012f, 0.006f), pupilMaterial).transform;
+             rightPupil = Create(PrimitiveType.Sphere, "Rig_Pupil_R", head, new Vector3(0.072f, 0.01f, 0.266f), new Vector3(0.010f, 0.012f, 0.006f), pupilMaterial).transform;
+@@ -221,8 +223,15 @@ namespace AUREX.Engine
+             {
+                 Transform forearm = lowerArms[handIndex];
+                 if (forearm == null) continue;
+-                Transform hand = forearm.Find("Rig_Hand_" + handIndex);
+-                if (hand == null) continue;
++                Transform handMesh = forearm.Find("Rig_Hand_" + handIndex);
++                if (handMesh == null) continue;
++                // The palm primitive is scaled to hand size. Use a neutral-scale sibling root
++                // so finger segment dimensions remain in rig metres rather than inheriting 0.12x.
++                Transform hand = new GameObject("Rig_HandDetailRoot_" + handIndex).transform;
++                hand.SetParent(forearm, false);
++                hand.localPosition = handMesh.localPosition;
++                hand.localRotation = handMesh.localRotation;
++                hand.localScale = Vector3.one;
+                 float[] offsets = { -0.067f, -0.023f, 0.021f, 0.061f };
+                 float[] lengths = { 0.066f, 0.079f, 0.073f, 0.060f };
+                 for (int finger = 0; finger < offsets.Length; finger++)
+diff --git a/Tests/test_batch_31_character_detail_and_recovery.py b/Tests/test_batch_31_character_detail_and_recovery.py
+index da02605..29f8466 100644
+--- a/Tests/test_batch_31_character_detail_and_recovery.py
++++ b/Tests/test_batch_31_character_detail_and_recovery.py
+@@ -10,6 +10,7 @@ def test_batch31_character_detail_builder_has_layered_face_and_eye_geometry():
+     for token in ("Rig_Iris_L", "Rig_Pupil_L", "Rig_EyeCatchlight_L", "Rig_Eyelid_L",
+                   "Rig_Nose_Bridge_Detail", "Rig_Nostril_L", "Rig_Upper_Lip", "Rig_Cheek_L"):
+         assert token in source
++    assert "Rig_EyeSclera_L" in source and "Rig_EyeSclera_R" in source
+     assert "CreateMaterials()" in source and "ApplyProfile" in source
+
+ def test_batch31_character_has_fingers_thumbs_and_weapon_grip_pose():
+@@ -18,6 +19,7 @@ def test_batch31_character_has_fingers_thumbs_and_weapon_grip_pose():
+     for token in ("Rig_Finger_Proximal_", "Rig_Finger_Distal_", "Rig_Fingernail_", "Rig_Thumb_Proximal_"):
+         assert token in details
+     assert "SetWeaponGrip" in details and "targetAim" in details
++    assert "Rig_HandDetailRoot_" in details and "hand.localScale = Vector3.one" in details
+     assert "details.SetWeaponGrip(weaponEquipped, weaponAiming)" in motion

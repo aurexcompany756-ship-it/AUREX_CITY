@@ -3,30 +3,54 @@
   "engine": "AUREX Engine",
   "release": "Unified Batch 31",
   "unity_version": "6000.7.0f1",
-  "platform_priority": ["Android", "Windows"],
-  "restore_chain": ["Batch28 full source", "Batch29 cumulative changes", "Batch30 cumulative changes", "Batch31 character and recovery changes"],
-  "full_unified_archive": {
-    "name": "LTA_Unity_Unified_Batch_31_Integrated.zip",
-    "bytes": 242417773,
-    "sha256": "07a0e71b04477a9745096c713f88bc8da1db535f8dbce39b36e381ee05839cfa",
-    "verified_zip_entries": 784,
-    "zip_crc": "PASS",
-    "verified_recovery_copy": "PASS"
-  },
-  "parent_archives": [
-    {"name": "LTA_Unity_Unified_Batch_28_Integrated.zip", "bytes": 242324675, "sha256": "938cded74d263dd1835220611be98e7a4cd390a4a80340d17b28e37462558766"},
-    {"name": "LTA_Unity_Unified_Batch_29_Integrated.zip", "bytes": 167067352, "sha256": "e58e79d657e0cf1ea276015cab75bb0"},
-    {"name": "LTA_Unity_Unified_Batch_30_Integrated.zip", "bytes": 168899562, "sha256": "053cd383f8d2c15e05853573f7e439d814b671a88030584b1daed498a5d7520a"}
+  "platform_priority": [
+    "Android",
+    "Windows"
   ],
-  "world_baseline": {
+  "cumulative_restore_chain": [
+    "Batch28 full source baseline",
+    "Batch29 cumulative features",
+    "Batch30 cumulative features",
+    "Batch31 character and recovery refinements"
+  ],
+  "full_unified_archive": {
+    "filename": "LTA_Unity_Unified_Batch_31_Integrated.zip",
+    "bytes": 242606305,
+    "sha256": "7d728fae4ed7e3576f4e8688b292937ed334b1d06276285ebfc015e42f2748b3",
+    "entries": 838,
+    "zip_crc": "PASS",
+    "recovery_copy": "PASS; same size and SHA-256"
+  },
+  "parent_archive_fingerprints": [
+    {
+      "batch": "28",
+      "filename": "LTA_Unity_Unified_Batch_28_Integrated.zip",
+      "bytes": 242324675,
+      "sha256": "938cded74d263dd1835220611be98e7a4cd390a4a80340d17b28e37462558766"
+    },
+    {
+      "batch": "29",
+      "filename": "LTA_Unity_Unified_Batch_29_Integrated.zip",
+      "bytes": 167067352,
+      "sha256": "e58e79d657e0cf1ea276e6334b16576fd6e436edcd5002f25f048015cab75bb0"
+    },
+    {
+      "batch": "30",
+      "filename": "LTA_Unity_Unified_Batch_30_Integrated.zip",
+      "bytes": 168899562,
+      "sha256": "053cd383f8d2c15e05853573f7e439d814b671a88030584b1daed498a5d7520a"
+    }
+  ],
+  "preserved_world_baseline": {
     "lod0_model_families": 48,
     "obj_lod_variants": 144,
     "pbr_textures": 150,
-    "terrain_heightmaps": 5,
+    "terrain_heightmaps_raw": 5,
     "road_graph_nodes": 15,
-    "road_graph_edges": 18
+    "road_graph_edges": 18,
+    "master_district": "harbour_master"
   },
-  "retained_original_archives": [
+  "preserved_original_archives": [
     "LTA_Unity_Migration_0.3.8_Vehicle_Physics_Production_Tools.zip",
     "LTA_Unity_Project_Development_Batch_10.zip",
     "Batch15_Source_Overlay.zip",
@@ -34,38 +58,79 @@
     "Batch16_Source_Overlay.zip"
   ],
   "character": {
-    "appearance_schema": 3,
-    "hair_presets": 13,
-    "procedural_strand_capacity": 48,
-    "details": ["iris and pupil layers", "catchlights", "eyelids", "automatic blink", "micro gaze", "nose", "nostrils", "lips", "cheeks", "jaw contour", "eyebrow fibres", "finger joints", "nails", "thumb joints", "clothing seams and pockets", "watch", "boot laces and eyelets"],
-    "environment_response": ["wind", "rain", "wet hair", "wet skin", "wet clothing"],
-    "state": "enhanced procedural greybox, not a final AAA human asset"
+    "appearance_profile_schema": 3,
+    "accepted_legacy_profiles": [
+      1,
+      2
+    ],
+    "hairstyles": 13,
+    "procedural_hair_strand_capacity": 48,
+    "features": [
+      "hair grooming gesture and selected-style restoration",
+      "rain, wind, swimming and wet-clumping hair response",
+      "eye sclera, iris, pupil, catchlights and eyelids",
+      "automatic blink and micro gaze",
+      "nose bridge, nostrils, lips, cheeks, jaw, ears and eyebrow fibres",
+      "finger segments, thumb joints, nails and weapon grip pose",
+      "collars, pockets, stitching, buttons, belt, buckle, watch, boot laces and eyelets",
+      "skin and clothing wetness response"
+    ],
+    "optimization": "static details combined by rig parent and material; independently animated eye layers remain separate",
+    "maturity": "enhanced procedural greybox, not a final AAA human character asset"
   },
-  "source_overlay": {
+  "canonical_source_overlay_in_full_zip": {
     "file": "LTA_Unity_Project/BATCH_31_SOURCE_OVERLAY.patch",
-    "sha256": "3a2d4269b79e9c8c63118ab31c9cf64ca8d679b2656c683dd53b58cbb854928c",
-    "bytes": 79734,
-    "changed_paths": 16,
-    "clean_batch30_reproduction": "PASS 16/16 byte-for-byte",
-    "github_split_storage": {
-      "directory": "Unity_LTA/Batch31/PATCH_GZIP_B64/",
-      "files": ["PART_000_A.txt", "PART_000_B.txt", "PART_001.txt", "PART_002.txt", "PART_003.txt", "PART_004.txt", "PART_005.txt", "PART_006.txt", "PART_007.txt"],
-      "encoding": "gzip then Base64, split into nine UTF-8 text files",
-      "decoded_patch_bytes": 79734,
-      "decoded_patch_sha256": "3a2d4269b79e9c8c63118ab31c9cf64ca8d679b2656c683dd53b58cbb854928c",
-      "reassembly_instructions": "Unity_LTA/Batch31/PATCH_GZIP_B64/README_REASSEMBLY.md",
-      "per_part_sha256": "Unity_LTA/Batch31/PATCH_GZIP_B64/PARTS_SHA256SUMS.txt",
-      "part_lengths_verified": "PASS all 9 uploaded files"
-    }
+    "bytes": 83347,
+    "sha256": "b7b8a1e6e405b9b120248f64334586c11de0f9abfb11707216ecc09f667ad9d0",
+    "paths": 16,
+    "clean_batch30_reproduction": "PASS 16/16 files byte-for-byte"
   },
-  "github_branch_scope": "Branch contains this manifest, recovery index, character system docs, both key character source files, and the compressed source overlay split into nine verified text chunks. The full 242 MB ZIP is linked separately as the unified delivery artifact.",
-  "tests": {
-    "python": "294 passed",
+  "github_recovery": {
+    "repository": "aurexcompany756-ship-it/LTA",
+    "branch": "unity-lta-batch31-character-detail",
+    "branch_url": "https://github.com/aurexcompany756-ship-it/LTA/tree/unity-lta-batch31-character-detail",
+    "original_overlay": {
+      "directory": "Unity_LTA/Batch31/PATCH_GZIP_B64/",
+      "parts": [
+        "PART_000_A.txt",
+        "PART_000_B.txt",
+        "PART_001.txt",
+        "PART_002.txt",
+        "PART_003.txt",
+        "PART_004.txt",
+        "PART_005.txt",
+        "PART_006.txt",
+        "PART_007.txt"
+      ],
+      "encoding": "gzip then Base64",
+      "reconstructed_bytes": 79734,
+      "reconstructed_sha256": "3a2d4269b79e9c8c63118ab31c9cf64ca8d679b2656c683dd53b58cbb854928c",
+      "instructions": "Unity_LTA/Batch31/PATCH_GZIP_B64/README_REASSEMBLY.md",
+      "per_part_checksums": "Unity_LTA/Batch31/PATCH_GZIP_B64/PARTS_SHA256SUMS.txt",
+      "validation": "PASS; all original GitHub text parts fetched and matched local Git blob IDs"
+    },
+    "followup_character_correction": {
+      "file": "Unity_LTA/Batch31/PATCH_CORRECTIONS/CHARACTER_HAND_EYE_DETAIL_FIX.patch",
+      "bytes": 3915,
+      "sha256": "7e7c777de49712729d134be8a273e5a109c85db65f1ac71c68b00c432f788a23",
+      "instructions": "Unity_LTA/Batch31/PATCH_CORRECTIONS/README.md",
+      "validation": "PASS; apply after V1, final character builder and source-contract test matched byte-for-byte"
+    },
+    "note": "The full 242.6 MB project ZIP is delivered separately. The GitHub branch stores split source and recovery metadata; it does not contain the full binary ZIP or all world assets."
+  },
+  "verification": {
+    "python_tests": "294 passed",
     "batch31_static_audit": "25/25 passed",
     "unified_content_audit": "6/6 passed",
-    "historical_nested_archives_crc": "5/5 passed",
-    "batch31_patch_reproduction": "16/16 exact source paths"
+    "original_archive_crc": "5/5 passed",
+    "batch31_source_overlay": "16/16 exact path reproduction",
+    "github_recovery_chain": "V1 plus correction patch passed exact reproduction"
   },
-  "not_run": ["Unity Editor C# compilation", "Play Mode", "Android APK build", "real-device performance test"],
-  "webgl2_track_separate": true
+  "not_run": [
+    "Unity Editor compilation",
+    "Play Mode",
+    "Android APK build",
+    "real Android device testing"
+  ],
+  "webgl2_track": "kept separate from this Unity project"
 }

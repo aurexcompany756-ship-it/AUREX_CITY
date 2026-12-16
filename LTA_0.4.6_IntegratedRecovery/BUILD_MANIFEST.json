@@ -1,0 +1,27 @@
+{
+  "game": "LTA",
+  "engine": "AUREX Engine",
+  "release": "0.4.6 integrated coastal expansion",
+  "parent": "0.4.5",
+  "unity": "6000.7.0f1",
+  "saveSchema": 5,
+  "merged": [
+    "four streamable greybox districts",
+    "dynamic per-wheel load transfer from historical GitHub 0.4.6",
+    "durable wallet persistence adapted from 0.4.15"
+  ],
+  "parentArchive": "Recovery/LTA_Unity_Migration_0.4.5_PARENT.zip",
+  "patch": "Patches/0.4.5-to-0.4.6-integrated.patch.gz",
+  "verification": {
+    "staticIntegration": 56,
+    "loadTransferReference": 17,
+    "walletReference": 13,
+    "combinedChecks": 407,
+    "csharpStructuralFiles": 63,
+    "unityCompile": false,
+    "playMode": false,
+    "apk": false,
+    "androidDevice": false
+  },
+  "note": "GitHub branch contains incremental source patch and recovery metadata, not the full binary Unity archive. Full archive is distributed separately."
+}

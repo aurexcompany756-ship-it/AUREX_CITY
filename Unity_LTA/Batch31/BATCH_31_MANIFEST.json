@@ -1,0 +1,44 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "engine": "AUREX Engine",
+  "release": "Unified Batch 31",
+  "recovery_strategy": "Exact Batch28 source baseline restored; Batch29 and Batch30 applied additively; Batch31 source delta layered on top.",
+  "unity_version": "6000.7.0f1",
+  "primary_platform": "Android",
+  "secondary_platform": "Windows",
+  "base_archive": {
+    "name": "LTA_Unity_Unified_Batch_28_Integrated.zip",
+    "sha256": "938cded74d263dd1835220611be98e7a4cd390a4a80340d17b28e37462558766",
+    "bytes": 242324675
+  },
+  "incremental_parent_archives": [
+    {"name": "LTA_Unity_Unified_Batch_29_Integrated.zip", "sha256": "e58e79d657e0cf1ea276015cab75bb0", "bytes": 167067352},
+    {"name": "LTA_Unity_Unified_Batch_30_Integrated.zip", "sha256": "053cd383f8d2c15e05853573f7e439d814b671a88030584b1daed498a5d7520a", "bytes": 168899562}
+  ],
+  "restore_chain": ["Batch28", "Batch29", "Batch30", "Batch31"],
+  "character": {
+    "appearance_profile_schema": 3,
+    "legacy_profile_migration": "schema 1 and 2 accepted; new profile serialized as schema 3",
+    "new_hair_presets": ["slick_back", "curly_top", "undercut", "messy_medium", "ponytail", "buzz_cut"],
+    "scalp_strand_capacity": 48,
+    "face_details": ["iris", "pupil", "catchlights", "eyelids", "nose_bridge", "nostrils", "lips", "cheeks", "jaw_contours", "eyebrow_fibres"],
+    "motion_details": ["blink", "micro_gaze", "finger_grip_for_weapon", "grooming_gesture"],
+    "environmental_response": ["hair_wet_clumping", "skin_wetness", "fabric_wetness"],
+    "rendering_optimization": "static details combined per rig parent and shared material; eyes remain independently animated",
+    "art_status": "enhanced procedural greybox; not a finished production human character"
+  },
+  "master_district": "harbour_master",
+  "batch31_delta_counts": {"modified": 9, "added": 7, "deleted": 0},
+  "verification": {
+    "pytest": "294 passed on 2026-12-16",
+    "batch31_static_audit": "PASS 25/25",
+    "unified_content_audit": "PASS 6/6; 48 LOD0 roots, 144 OBJ LODs, 150 textures, 5 RAW heightmaps, 15 road nodes, 18 edges",
+    "original_archive_crc": "PASS 5/5 embedded archives",
+    "unity_compile": "NOT_RUN",
+    "play_mode": "NOT_RUN",
+    "android_apk": "NOT_BUILT",
+    "android_device_test": "NOT_RUN"
+  },
+  "webgl2_track_separate": true,
+  "full_unified_zip_note": "The full binary ZIP is delivered separately; this Git branch is a source and recovery overlay, not a claim that the 242 MB ZIP was uploaded as Git objects."
+}

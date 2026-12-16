@@ -6,22 +6,23 @@
   "unity": "6000.7.0f1",
   "saveSchema": 5,
   "merged": [
-    "four streamable greybox districts",
+    "four streamable coastal greybox districts",
     "dynamic per-wheel load transfer from historical GitHub 0.4.6",
     "durable wallet persistence adapted from 0.4.15"
   ],
-  "parentArchive": "Recovery/LTA_Unity_Migration_0.4.5_PARENT.zip",
   "patch": "Patches/0.4.5-to-0.4.6-integrated.patch.gz",
+  "selfTestPatch": "Patches/0.4.6-editor-wallet-selftest.patch",
   "verification": {
-    "staticIntegration": 56,
+    "newStaticIntegration": 60,
     "loadTransferReference": 17,
     "walletReference": 13,
-    "combinedChecks": 407,
+    "combinedChecks": 411,
     "csharpStructuralFiles": 63,
-    "unityCompile": false,
+    "unityEditorAssertionsDefined": 209,
+    "unityCompilation": false,
     "playMode": false,
     "apk": false,
     "androidDevice": false
   },
-  "note": "GitHub branch contains incremental source patch and recovery metadata, not the full binary Unity archive. Full archive is distributed separately."
+  "note": "This branch stores incremental source patches and metadata, not the full binary parent archive. Retain the separate full recovery bundle."
 }

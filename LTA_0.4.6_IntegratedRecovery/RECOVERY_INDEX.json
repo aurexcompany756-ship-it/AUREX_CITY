@@ -5,10 +5,10 @@
   "baseline": "0.4.5",
   "baseline_sha256": "f69365852367424a9353fe90a73a838405d57b17ae69660f4e6de36126b4393f",
   "full_recovery_bundle": "LTA_Unity_Migration_0.4.6_Coastal_District_Expansion_Recovery_Bundle.zip",
-  "full_recovery_bundle_sha256": "PENDING_FINAL_REPACK",
+  "full_recovery_bundle_sha256": "ea8f4302ea3a728679f9d0f6503b8e7e22e87ce19ba856ec43c46872d2751759",
   "apply_order": [
     "Extract exact 0.4.5 parent archive and verify SHA-256.",
-    "Apply Patches/0.4.5-to-0.4.6-integrated.patch.gz at the parent archive root. This includes the 10 load-transfer Editor assertions.",
+    "Apply Patches/0.4.5-to-0.4.6-integrated.patch.gz at the parent archive root. It includes the 10 load-transfer Editor assertions.",
     "Apply Patches/0.4.6-editor-wallet-selftest.patch.",
     "Run Python reference/static tests, then Unity 6000.7.0f1 compile and Play Mode."
   ],

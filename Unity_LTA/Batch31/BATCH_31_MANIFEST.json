@@ -2,55 +2,61 @@
   "project": "LTA — Legends Through Adventures",
   "engine": "AUREX Engine",
   "release": "Unified Batch 31",
-  "recovery_strategy": "Exact Batch28 source baseline restored; Batch29 and Batch30 applied additively; Batch31 source delta layered on top.",
   "unity_version": "6000.7.0f1",
-  "primary_platform": "Android",
-  "secondary_platform": "Windows",
-  "base_archive": {
-    "name": "LTA_Unity_Unified_Batch_28_Integrated.zip",
-    "sha256": "938cded74d263dd1835220611be98e7a4cd390a4a80340d17b28e37462558766",
-    "bytes": 242324675
-  },
-  "incremental_parent_archives": [
-    {"name": "LTA_Unity_Unified_Batch_29_Integrated.zip", "sha256": "e58e79d657e0cf1ea276e6334b16576fd6e436edcd5002f25f048015cab75bb0", "bytes": 167067352},
-    {"name": "LTA_Unity_Unified_Batch_30_Integrated.zip", "sha256": "053cd383f8d2c15e05853573f7e439d814b671a88030584b1daed498a5d7520a", "bytes": 168899562}
-  ],
+  "platform_priority": ["Android", "Windows"],
+  "restore_chain": ["Batch28 full source", "Batch29 cumulative changes", "Batch30 cumulative changes", "Batch31 character and recovery changes"],
   "full_unified_archive": {
     "name": "LTA_Unity_Unified_Batch_31_Integrated.zip",
-    "sha256": "a2ad2f74be71cd891281081a7bd79b1629fa4925c463cbcf57e82e72a722fb9b",
-    "bytes": 242397083
+    "bytes": 242417773,
+    "sha256": "07a0e71b04477a9745096c713f88bc8da1db535f8dbce39b36e381ee05839cfa",
+    "verified_zip_entries": 784,
+    "zip_crc": "PASS",
+    "verified_recovery_copy": "PASS"
   },
-  "restore_chain": ["Batch28", "Batch29", "Batch30", "Batch31"],
+  "parent_archives": [
+    {"name": "LTA_Unity_Unified_Batch_28_Integrated.zip", "bytes": 242324675, "sha256": "938cded74d263dd1835220611be98e7a4cd390a4a80340d17b28e37462558766"},
+    {"name": "LTA_Unity_Unified_Batch_29_Integrated.zip", "bytes": 167067352, "sha256": "e58e79d657e0cf1ea276015cab75bb0"},
+    {"name": "LTA_Unity_Unified_Batch_30_Integrated.zip", "bytes": 168899562, "sha256": "053cd383f8d2c15e05853573f7e439d814b671a88030584b1daed498a5d7520a"}
+  ],
+  "world_baseline": {
+    "lod0_model_families": 48,
+    "obj_lod_variants": 144,
+    "pbr_textures": 150,
+    "terrain_heightmaps": 5,
+    "road_graph_nodes": 15,
+    "road_graph_edges": 18
+  },
+  "retained_original_archives": [
+    "LTA_Unity_Migration_0.3.8_Vehicle_Physics_Production_Tools.zip",
+    "LTA_Unity_Project_Development_Batch_10.zip",
+    "Batch15_Source_Overlay.zip",
+    "Batch16_Full_Handoff.zip",
+    "Batch16_Source_Overlay.zip"
+  ],
   "character": {
-    "appearance_profile_schema": 3,
-    "legacy_profile_migration": "schema 1 and 2 accepted; new profile serialized as schema 3",
-    "new_hair_presets": ["slick_back", "curly_top", "undercut", "messy_medium", "ponytail", "buzz_cut"],
-    "scalp_strand_capacity": 48,
-    "face_details": ["iris", "pupil", "catchlights", "eyelids", "nose_bridge", "nostrils", "lips", "cheeks", "jaw_contours", "eyebrow_fibres"],
-    "motion_details": ["blink", "micro_gaze", "finger_grip_for_weapon", "grooming_gesture"],
-    "environmental_response": ["hair_wet_clumping", "skin_wetness", "fabric_wetness"],
-    "rendering_optimization": "static details combined per rig parent and shared material; eyes remain independently animated",
-    "art_status": "enhanced procedural greybox; not a finished production human character"
+    "appearance_schema": 3,
+    "hair_presets": 13,
+    "procedural_strand_capacity": 48,
+    "details": ["iris and pupil layers", "catchlights", "eyelids", "automatic blink", "micro gaze", "nose", "nostrils", "lips", "cheeks", "jaw contour", "eyebrow fibres", "finger joints", "nails", "thumb joints", "clothing seams and pockets", "watch", "boot laces and eyelets"],
+    "environment_response": ["wind", "rain", "wet hair", "wet skin", "wet clothing"],
+    "state": "enhanced procedural greybox, not a final AAA human asset"
   },
-  "master_district": "harbour_master",
-  "batch31_delta_counts": {"modified": 9, "added": 7, "deleted": 0},
-  "source_overlay_patch": {
-    "file": "BATCH_31_SOURCE_OVERLAY.patch",
+  "source_overlay": {
+    "file": "LTA_Unity_Project/BATCH_31_SOURCE_OVERLAY.patch",
     "sha256": "3a2d4269b79e9c8c63118ab31c9cf64ca8d679b2656c683dd53b58cbb854928c",
     "bytes": 79734,
-    "paths": 16,
-    "reproduction_test": "PASS 16/16 byte-for-byte against a clean Batch30 base"
+    "changed_paths": 16,
+    "clean_batch30_reproduction": "PASS 16/16 byte-for-byte",
+    "split_text_parts_inside_zip": 8,
+    "split_parts_sha256_file": "LTA_Unity_Project/Recovery_References/GitHub_Patch_Parts/SHA256SUMS.txt"
   },
-  "verification": {
-    "pytest": "294 passed on 2026-12-16",
-    "batch31_static_audit": "PASS 25/25",
-    "unified_content_audit": "PASS 6/6; 48 LOD0 roots, 144 OBJ LODs, 150 textures, 5 RAW heightmaps, 15 road nodes, 18 edges",
-    "original_archive_crc": "PASS 5/5 embedded archives",
-    "unity_compile": "NOT_RUN",
-    "play_mode": "NOT_RUN",
-    "android_apk": "NOT_BUILT",
-    "android_device_test": "NOT_RUN"
+  "tests": {
+    "python": "294 passed",
+    "batch31_static_audit": "25/25 passed",
+    "unified_content_audit": "6/6 passed",
+    "historical_nested_archives_crc": "5/5 passed"
   },
-  "webgl2_track_separate": true,
-  "github_binary_note": "Git branch contains source and recovery metadata plus key character source files. The full binary ZIP is delivered separately; Release Asset/Git LFS upload is not exposed in this session."
+  "github_branch_scope": "This branch preserves this manifest, recovery index, character system documentation, and the two key character source files. It does not contain the full 242 MB ZIP or all split patch chunks as GitHub objects.",
+  "not_run": ["Unity Editor C# compilation", "Play Mode", "Android APK build", "real-device performance test"],
+  "webgl2_track_separate": true
 }
